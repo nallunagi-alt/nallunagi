@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Portfolio — Sugie Runa / 杉江るな</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,700;1,400;1,700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#140FE0; --blue-deep:#1E2FF0; --ink:#0B0B0D;
+  --paper:#F5F5F7; --grey:#E9E9EC; --white:#FFFFFF; --cream:#FFF6DE; --cream-hi:#FFF8E7;
+  --halftone:#8688D1; --line:rgba(11,11,13,.18); --line-w:rgba(255,255,255,.30);
+  --serif:'Libre Bodoni',serif; --gothic:'Zen Kaku Gothic New',sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--gothic);background:var(--grey);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;min-height:36px}
+::selection{background:var(--blue);color:#fff}
+
+/* ---------- LOADER ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:32px;transition:opacity .6s ease,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .ld-top{font-family:var(--mono);font-size:11px;letter-spacing:.18em;display:flex;justify-content:space-between}
+#loader .ld-name{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(56px,10vw,120px);line-height:1;letter-spacing:-.01em}
+#loader .ld-pct{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(72px,14vw,160px);line-height:.9;text-align:right}
+#loader .ld-bar{height:1px;background:var(--line-w);margin-top:16px;position:relative}
+#loader .ld-bar i{position:absolute;left:0;top:0;height:1px;background:#fff;width:0%}
+#loader .ld-mono{font-family:var(--mono);font-size:11px;margin-top:12px;opacity:.85}
+
+/* ---------- NAV ---------- */
+/* floating pills only — no band behind them; the nav layer itself lets
+   clicks/scroll pass through, only the buttons catch pointer events */
+nav.pills{position:fixed;top:16px;left:50vw;right:0;z-index:120;display:flex;gap:6px;flex-wrap:nowrap;align-items:center;justify-content:flex-end;padding:0 16px;background:transparent;pointer-events:none}
+nav.pills a{pointer-events:auto;display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.14em;box-shadow:0 4px 16px rgba(11,11,13,.18);transition:background .25s,color .25s}
+nav.pills a:hover,nav.pills a.on{background:var(--blue);color:#fff}
+nav.pills a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- STAGE / SPLIT ---------- */
+.stage{display:block}
+.visual{position:fixed;left:0;top:0;width:50vw;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(165deg,var(--cream-hi) 0%,#fdfbf3 22%,var(--paper) 48%,var(--grey) 100%);z-index:1}
+.scrollpane{position:relative;z-index:2;margin-left:50vw;width:50vw;padding:8px}
+.card{background:var(--paper);border-radius:12px;padding:48px;overflow:hidden}
+
+/* visual layers — smooth cream-to-blue gradient, slow drift */
+.visual .gradbar{position:absolute;left:0;width:100%;height:26px;z-index:6;background:linear-gradient(90deg,#06061a 0%,#0d0a9e 14%,var(--blue) 28%,#5f6dff 40%,#aeb6ff 47%,var(--cream) 50%,var(--cream-hi) 52%,#aeb6ff 56%,#5f6dff 63%,var(--blue) 76%,#0d0a9e 88%,#06061a 100%);background-size:220% 100%;animation:gradDrift 22s ease-in-out infinite alternate}
+.visual .gradbar.top{top:0}
+.visual .gradbar.bottom{bottom:0;animation-delay:-11s}
+@keyframes gradDrift{from{background-position:0% 50%}to{background-position:100% 50%}}
+.visual .moon-glow{position:absolute;left:50%;top:42%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--cream-hi) 0%,var(--cream) 28%,rgba(255,243,214,0) 68%);opacity:.9;pointer-events:none;animation:glowBreathe 14s ease-in-out infinite alternate}
+@keyframes glowBreathe{from{opacity:.65;transform:translate(-50%,-50%) scale(1)}to{opacity:.95;transform:translate(-50%,-51%) scale(1.04)}}
+.visual .staff{position:absolute;left:0;width:100%;height:81px;background:repeating-linear-gradient(0deg,rgba(11,11,13,.38) 0 1px,transparent 1px 20px);pointer-events:none}
+.visual .staff::before,.visual .staff::after{content:"";position:absolute;top:0;width:1px;height:100%;background:rgba(11,11,13,.38)}
+.visual .staff::before{left:16%}
+.visual .staff::after{left:63%}
+.visual .hair{position:absolute;left:0;width:100%;height:1px;background:rgba(11,11,13,.28);pointer-events:none}
+.visual .orbit{position:absolute;left:50%;top:42%;width:118%;aspect-ratio:2.15/1;border:1px solid rgba(11,11,13,.38);border-radius:50%;transform:translate(-50%,-50%) rotate(-20deg);animation:orbitDrift 18s ease-in-out infinite alternate;pointer-events:none}
+.visual .orbit i{position:absolute;width:13px;height:13px;border:1px solid rgba(11,11,13,.55);border-radius:50%;background:var(--paper)}
+.visual .orbit i.a{left:12%;top:6%}
+.visual .orbit i.b{right:9%;bottom:10%;width:9px;height:9px}
+.visual .orbit i.c{left:46%;top:-7px;width:7px;height:7px;background:var(--ink)}
+@keyframes orbitDrift{from{transform:translate(-50%,-52%) rotate(-21deg)}to{transform:translate(-50%,-48%) rotate(-17deg)}}
+.visual .ring{position:absolute;border:1px solid rgba(11,11,13,.4);border-radius:50%;pointer-events:none}
+.visual .ring.dash{border-style:dashed;animation:ringDrift 20s ease-in-out infinite alternate}
+@keyframes ringDrift{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-10px) rotate(14deg)}}
+.visual .star{position:absolute;pointer-events:none;animation:starFloat 11s ease-in-out infinite alternate}
+@keyframes starFloat{from{transform:translateY(0) rotate(0deg);opacity:.75}to{transform:translateY(-12px) rotate(18deg);opacity:1}}
+/* ---- moon line art (central motif) ---- */
+.visual .moon-wrap{position:absolute;left:50%;top:42%;width:min(46%,340px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;animation:moonBob 13s ease-in-out infinite alternate;pointer-events:none}
+@keyframes moonBob{from{transform:translate(-50%,-51.5%)}to{transform:translate(-50%,-48.5%)}}
+.visual .moon-wrap svg{width:100%;height:100%;overflow:visible}
+.visual .moon-wrap .draw{stroke-dasharray:900;stroke-dashoffset:900;animation:moonDraw 9s ease-in-out infinite alternate}
+.visual .moon-wrap .draw.d2{animation-delay:-3s}.visual .moon-wrap .draw.d3{animation-delay:-6s}
+@keyframes moonDraw{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+.visual .phases{position:absolute;left:50%;top:calc(42% + min(23vw,178px));transform:translateX(-50%);display:flex;gap:clamp(10px,1.4vw,18px);align-items:center;z-index:2;animation:moonBob 13s ease-in-out infinite alternate-reverse}
+.visual .phases span{width:clamp(14px,1.7vw,22px);height:clamp(14px,1.7vw,22px);border:1px solid rgba(11,11,13,.55);border-radius:50%;position:relative;overflow:hidden;flex:none}
+.visual .phases span::after{content:"";position:absolute;inset:0;background:var(--blue);border-radius:50%}
+.visual .phases span.p1::after{transform:translateX(78%)}
+.visual .phases span.p2::after{transform:translateX(52%)}
+.visual .phases span.p3::after{transform:translateX(26%)}
+.visual .phases span.p4::after{transform:translateX(0)}
+.visual .phases span.p5::after{transform:translateX(-26%)}
+.visual .phases span.p6::after{transform:translateX(-52%)}
+.visual .phases span.p7::after{transform:translateX(-78%)}
+.visual .moon-cap{position:absolute;left:50%;top:calc(42% + min(23vw,178px) + 44px);transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;letter-spacing:.28em;color:rgba(11,11,13,.65);white-space:nowrap;z-index:2}
+.visual .grain{position:absolute;inset:-40px;opacity:.16;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E")}
+.visual .tracks{position:absolute;left:24px;right:24px;bottom:40px;display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:rgba(11,11,13,.75)}
+.visual .note{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(11,11,13,.7)}
+.visual .v-code{position:absolute;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink)}
+.visual .v-code.tl{top:46px;left:24px;max-width:250px;opacity:.75}
+.visual .v-code.br{top:60%;right:24px;text-align:right;opacity:.75}
+.visual .bigwrap{position:absolute;left:32px;right:24px;top:71%;transform:translateY(-50%);z-index:3;animation:wordFloat 16s ease-in-out infinite alternate}
+@keyframes wordFloat{from{transform:translateY(-52%)}to{transform:translateY(-48%)}}
+.visual .big{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(42px,4.6vw,68px);line-height:1;letter-spacing:-.02em;color:var(--blue);position:relative;display:inline-block}
+.visual .big .l2{display:inline}
+.visual .big .echo{display:none}
+.visual .bigwrap .rule{width:56px;height:1px;background:rgba(11,11,13,.5);margin-bottom:14px}
+.visual .field{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:rgba(11,11,13,.72)}
+.visual .vert{position:absolute;right:18px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;letter-spacing:.4em;color:var(--ink);opacity:.6;z-index:3}
+
+
+/* ---------- BLUEPRINT PANEL (reference-video motion study) ---------- */
+.visual{background:radial-gradient(130% 62% at 88% -8%,#FFF8E7 0%,#FFF3D6 15%,rgba(255,243,214,.42) 32%,rgba(255,243,214,0) 54%),linear-gradient(168deg,#2518f6 0%,#140FE0 38%,#0000EB 66%,#05058f 100%);color:#fff}
+.visual .staff{background:repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 1px,transparent 1px 20px)}
+.visual .staff::before,.visual .staff::after{background:rgba(255,255,255,.16)}
+.visual .hair{background:rgba(255,255,255,.13)}
+.visual .note{color:rgba(255,255,255,.66)}
+.visual .v-code{color:rgba(255,255,255,.88)}
+.visual .tracks{color:rgba(255,255,255,.72)}
+.visual .vert{color:rgba(255,255,255,.6)}
+.visual .grain{opacity:.07}
+.bp-svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.bp-svg text{font-family:var(--mono)}
+.bp-word{font-family:var(--serif);font-style:italic;font-weight:700;fill:none;stroke:rgba(255,255,255,.92);stroke-width:1}
+
+/* ---------- SHARED TYPO ---------- */
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.label::before{content:"";width:8px;height:8px;background:var(--blue);flex:none}
+.label .no{margin-left:auto;color:var(--blue);font-weight:700}
+h2.sec{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(40px,4.2vw,58px);line-height:1.05;margin:14px 0 8px}
+.sec-jp{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--ink)}
+section{margin-bottom:128px;scroll-margin-top:78px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- HERO (right) ---------- */
+.hero{padding-top:44px} /* clears the fixed nav pills so the [ TOP ] label stays visible */
+.hero .over{overflow:hidden;margin:20px -48px 0}
+.hero .marquee{display:flex;width:max-content;animation:mq 22s linear infinite}
+.hero .marquee span{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(88px,9.5vw,148px);line-height:1.34;padding:.04em .35em .18em 0;white-space:nowrap;color:var(--ink)}
+.hero .marquee span.outline{position:relative;color:transparent;-webkit-text-stroke:3px var(--blue)}
+.hero .marquee span.outline::before{content:attr(data-text);position:absolute;left:0;top:.04em;color:var(--paper);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero .stmt{margin-top:40px;font-size:clamp(22px,2.3vw,30px);font-weight:900;line-height:1.75;letter-spacing:.02em}
+.hero .stmt em{font-style:normal;color:var(--blue)}
+.hero .sub{margin-top:20px;font-size:14px;line-height:1.9;color:#3c3d44;max-width:34em}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.hero .meta b{color:var(--blue)}
+.hero .intro{margin-top:40px;border-top:1px solid var(--line);padding-top:28px}
+.hero .intro .tx{font-size:14.5px;line-height:2.05;color:#2a2b31;margin-top:16px;max-width:38em}
+.hero .intro .tx:first-of-type{margin-top:20px}
+
+/* ---------- FINE-LINE ORNAMENTS (right) ---------- */
+.card{position:relative}
+.topbar{height:18px;margin:-48px -48px 0;background:linear-gradient(90deg,#06061a 0%,#0d0a9e 14%,var(--blue) 28%,#5f6dff 40%,#aeb6ff 47%,var(--cream) 50%,var(--cream-hi) 52%,#aeb6ff 56%,#5f6dff 63%,var(--blue) 76%,#0d0a9e 88%,#06061a 100%);background-size:220% 100%;animation:gradDrift 22s ease-in-out infinite alternate}
+.hero{position:relative}
+.hero .orn{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero>*:not(.orn){position:relative;z-index:1}
+.hero .orn .oel{position:absolute;width:125%;aspect-ratio:2.2/1;border:1px solid rgba(11,11,13,.20);border-radius:50%;right:-40%;top:4%;transform:rotate(-16deg)}
+.hero .orn .oc{position:absolute;border:1px solid rgba(11,11,13,.22);border-radius:50%}
+.hero .orn .oc-lg{width:116px;height:116px;right:5%;top:25%} /* sits in the empty space right of the statement, clear of sub/meta text */
+.hero .orn .oc-sm{width:52px;height:52px;right:36%;top:15%}
+.hero .orn .ostar{position:absolute}
+.staffrule{margin-top:36px}
+.staffrule .lines{height:65px;background:repeating-linear-gradient(0deg,rgba(11,11,13,.32) 0 1px,transparent 1px 16px);position:relative}
+.staffrule .lines::before{content:"";position:absolute;left:22%;top:0;width:1px;height:100%;background:rgba(11,11,13,.32)}
+.staffrule .caps{display:flex;justify-content:space-between;gap:8px 16px;margin-top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:#55565e;flex-wrap:wrap}
+.contactband .gradbar{position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(90deg,#0a0a2e 0%,#4d5cff 26%,#aab3ff 44%,var(--cream) 50%,var(--cream-hi) 52%,#aab3ff 58%,#4d5cff 74%,#0a0a2e 100%);background-size:220% 100%;animation:gradDrift 22s ease-in-out infinite alternate;z-index:2}
+
+/* ---------- WORK CARDS ---------- */
+.wcard{text-align:left;background:none;border:0;padding:0;width:100%;color:var(--ink)}
+.wcard .cap h3{color:var(--ink)}
+.wcard .cap .yr{color:var(--ink)}
+.wcard .cap p{color:var(--ink)}
+.wcard .tags span{color:var(--ink)}
+.wcard .tags span.b{color:#fff}
+h2.sec{color:var(--ink)}
+.works-count{color:var(--ink)}
+.wcard .thumb{display:block;border-radius:12px;overflow:hidden;background:var(--grey);aspect-ratio:4/3.4;position:relative}
+.wcard .thumb img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .7s cubic-bezier(.2,.7,.2,1);filter:saturate(.96)}
+.wcard .thumb img.top{object-position:top}
+.wcard:hover .thumb img{transform:scale(1.045)}
+.wcard .thumb .no{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:10.5px;padding:5px 9px;letter-spacing:.12em}
+.wcard .thumb .arr{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;opacity:0;transform:translateY(6px);transition:.3s}
+.wcard:hover .arr,.wcard:focus-visible .arr{opacity:1;transform:none}
+.wcard .cap{display:block;padding-top:20px}
+.wcard .cap .trow{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.wcard .cap h3{font-family:var(--serif);font-style:italic;font-weight:700;font-size:21px;line-height:1.25;flex:1}
+.wcard .cap .yr{font-family:var(--mono);font-size:12px;color:var(--ink);font-weight:700;flex:none}
+.wcard .cap p{font-size:13px;line-height:1.7;color:var(--ink);margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:11px;font-weight:700;letter-spacing:.06em;border:1px solid var(--ink);border-radius:999px;padding:5px 11px;line-height:1}
+.tags span.b{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* ---------- WORKS category tabs ---------- */
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.cat-tabs button{border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:0 18px;font-size:11.5px;font-weight:700;letter-spacing:.12em;min-height:38px;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.cat-tabs button:hover{border-color:var(--blue);color:var(--blue)}
+.cat-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.cat-tabs button .cnt{font-family:var(--mono);font-weight:400;font-size:10px;opacity:.75;margin-left:6px}
+.works-count{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink);margin-top:20px}
+.total-summary{margin-top:28px;border-top:1px solid var(--line)}
+.total-summary .ts-main{display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.total-summary .ts-num{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(56px,5.4vw,76px);line-height:1;color:var(--ink)}
+.total-summary .ts-lab{font-family:var(--mono);font-size:11px;letter-spacing:.16em;line-height:1.9;color:var(--ink)}
+.total-summary .ts-list{list-style:none}
+.total-summary .ts-list li{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink)}
+.total-summary .ts-list .n{font-weight:700}
+.works-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px 36px;margin-top:40px;align-items:stretch}
+.works-grid .wcard{display:flex;flex-direction:column;height:100%}
+.works-grid .wcard .thumb{flex:none;width:100%}
+.works-grid .wcard .cap{flex:1 1 auto;display:flex;flex-direction:column}
+.works-grid .wcard .cap p{flex:1 1 auto}
+.works-grid .wcard .cap .tags{margin-top:auto;padding-top:12px}
+.works-grid.anim .wcard{animation:cardIn .7s cubic-bezier(.22,.8,.28,1) both}
+.works-grid.anim .wcard:nth-child(2){animation-delay:.07s}.works-grid.anim .wcard:nth-child(3){animation-delay:.14s}.works-grid.anim .wcard:nth-child(4){animation-delay:.21s}.works-grid.anim .wcard:nth-child(5){animation-delay:.28s}.works-grid.anim .wcard:nth-child(n+6){animation-delay:.35s}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.works-grid.single{grid-template-columns:minmax(0,560px)}
+.hidden{display:none!important}
+.works-more{display:none;width:100%;margin-top:44px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;min-height:52px;font-size:12.5px;font-weight:700;letter-spacing:.18em;transition:background .3s ease,border-color .3s ease}
+.works-more:hover{background:var(--blue);border-color:var(--blue)}
+/* achievements inside profile */
+.achieve{margin-top:40px}
+.achieve .alist{margin-top:16px;border-top:1px solid var(--line)}
+.achieve .alist li{list-style:none;display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6}
+.achieve .alist .y{font-family:var(--mono);font-size:11px;color:var(--blue);font-weight:700;flex:none;width:64px}
+.achieve .alist .mark{margin-left:auto;font-family:var(--mono);font-size:11px;flex:none}
+
+/* ---------- PROFILE ---------- */
+.profile .phead{display:flex;align-items:center;gap:22px;margin-top:20px}
+.profile .picon{width:94px;height:94px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line);background:var(--grey)}
+.profile .pname{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.15}
+.pdata{margin-top:30px;border-top:1px solid var(--line)}
+.pdata li{list-style:none;display:flex;gap:20px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pdata .pk{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--blue);font-weight:700;flex:none;width:168px}
+.pdata .pv2{font-weight:700;letter-spacing:.04em}
+.profile .pname small{display:inline-block;font-family:var(--gothic);font-style:normal;font-size:14px;font-weight:900;letter-spacing:.22em;margin-left:16px;white-space:nowrap;vertical-align:baseline}
+.profile .pstmt{margin-top:28px;font-size:clamp(20px,2vw,26px);font-weight:900;line-height:1.9}
+.profile .pbody{margin-top:16px;font-size:14px;line-height:1.95;color:#3c3d44}
+.timeline{margin-top:16px;border-top:1px solid var(--line)}
+.timeline li{list-style:none;display:flex;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;align-items:baseline}
+.timeline .ty{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--blue);flex:none;width:76px}
+.timeline .award{margin-left:auto;flex:none;font-family:var(--mono);font-size:10.5px;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:4px 10px}
+.skills{margin-top:40px}
+.slist{margin-top:8px;border-top:1px solid var(--line)}
+.slist li{list-style:none;display:flex;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.slist .sn{font-family:var(--mono);font-size:13px;letter-spacing:.03em;flex:1;min-width:0}
+.slist .gauge{display:flex;gap:4px;flex:none}
+.slist .gauge i{width:26px;height:8px;border:1px solid rgba(11,11,13,.45);background:transparent}
+.slist .gauge i.on{background:var(--blue);border-color:var(--blue)}
+.slist .slv{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--blue);flex:none;width:44px;text-align:right}
+.favs .fic{height:54px;width:auto;max-width:100%;object-fit:contain;margin:14px auto 0;mix-blend-mode:multiply}
+.favs{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.favs div{background:var(--paper);padding:18px 12px;text-align:center;min-width:0}
+.favs .fk{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--blue)}
+.favs .fv{font-weight:900;font-size:15px;margin-top:8px}
+
+/* ---------- CONTACT ---------- */
+.contactband{margin:0 -48px -48px;background:var(--blue);color:#fff;border-radius:24px 24px 0 0;padding:56px 48px 64px;position:relative;overflow:hidden}
+.contactband::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);pointer-events:none}
+.contactband .over{overflow:hidden;margin:8px -48px 28px}
+.contactband .marquee{display:flex;width:max-content;animation:mq 18s linear infinite}
+.contactband .marquee span{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(52px,5.6vw,84px);line-height:1.34;padding:.04em .4em .18em 0;white-space:nowrap}
+.contactband .marquee span.o{position:relative;color:transparent;-webkit-text-stroke:3px #fff}
+.contactband .marquee span.o::before{content:attr(data-text);position:absolute;left:0;top:.04em;color:var(--blue);-webkit-text-stroke:0}
+.contactband p{font-size:14px;line-height:1.9;max-width:36em;position:relative;z-index:1}
+.contactband .cmail{margin-top:28px;border:1px solid rgba(255,255,255,.55);padding:22px 20px;position:relative;z-index:1}
+.contactband .cmail .pk{font-family:var(--mono);font-size:11px;letter-spacing:.18em}
+.contactband .cmail .pv{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(23px,2.9vw,34px);margin-top:10px;line-height:1.25}
+.contactband .cmail .pv a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);transition:border-color .25s}
+.contactband .cmail .pv a:hover,.contactband .cmail .pv a:focus-visible{border-bottom-color:#fff}
+.foot a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;position:relative;z-index:1;color:rgba(255,255,255,.85)}
+
+/* ---------- DETAIL OVERLAY ---------- */
+#detail{position:fixed;inset:0;z-index:150;display:none}
+#detail.open{display:block}
+#detail .scrim{position:absolute;inset:0;background:rgba(11,11,13,.28)}
+#detail .panel{position:absolute;top:8px;left:8px;bottom:8px;width:calc(50vw - 16px);background:var(--paper);border-radius:12px;overflow-y:auto;padding:76px 40px 40px;animation:slidein .6s cubic-bezier(.22,.8,.28,1);box-shadow:0 24px 64px rgba(11,11,13,.22);overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
+#detail .panel::-webkit-scrollbar{display:none;width:0;height:0}
+#detail::-webkit-scrollbar{display:none;width:0;height:0}
+@keyframes slidein{from{transform:translateX(-48px);opacity:0}to{transform:none;opacity:1}}
+#detail .dclose{position:absolute;top:24px;right:calc(50vw + 24px);width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px;line-height:1;z-index:5;display:flex;align-items:center;justify-content:center;padding:0}
+#detail .dimg{border-radius:0;overflow:hidden;background:var(--grey);clear:both;position:relative;height:50vh;max-height:50vh;transition:height .55s cubic-bezier(.22,.8,.28,1)}
+#detail .dimg img{width:auto;height:auto;max-width:100%;max-height:100%}
+#detail .dtrack{display:flex;height:100%;transition:transform .55s cubic-bezier(.22,.8,.28,1)}
+#detail .dslide{flex:0 0 100%;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#detail .dslide img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+#detail .dmediawrap{position:relative;display:flex;max-width:100%;max-height:100%}
+#detail .dcap{position:absolute;right:10px;bottom:44px;background:rgba(11,11,13,.72);color:#fff;font-size:11px;letter-spacing:.06em;padding:4px 8px;pointer-events:none;white-space:nowrap}
+#detail .darr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--ink);color:#fff;display:none;align-items:center;justify-content:center;z-index:4;transition:background .25s}
+#detail .darr svg{display:block;width:16px;height:16px;flex:none}
+#detail .darr.prev{left:12px}
+#detail .darr.next{right:12px}
+#detail .darr:hover,#detail .darr:focus-visible{background:var(--blue)}
+#detail .dimg.multi .darr{display:flex}
+#detail .dpos{position:absolute;right:12px;bottom:12px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;padding:5px 9px;display:none;z-index:4}
+#detail .dimg.multi .dpos{display:block}
+#detail .dslide video{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;display:block;background:var(--ink);border-radius:0}
+#detail .dthumb{position:relative}
+#detail .dthumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:rgba(11,11,13,.72);color:#fff;font-size:9px;line-height:1;display:flex;align-items:center;justify-content:center;padding-left:2px;pointer-events:none}
+#detail .dthumbs{display:none;gap:10px;margin-top:12px;flex-wrap:wrap}
+#detail .dthumb{flex:none;width:88px;height:64px;padding:0;border:1px solid var(--line);border-radius:0;background:var(--grey);overflow:hidden;min-height:0;transition:border-color .25s}
+#detail .dthumb img{width:100%;height:100%;object-fit:cover}
+#detail .dthumb:hover{border-color:var(--ink)}
+#detail .dthumb.on{border:2px solid var(--blue)}
+#detail .dthumb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#detail .dno{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--blue);margin-top:28px}
+#detail h3{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(23px,2.8vw,33px);line-height:1.25;margin-top:10px}
+#detail .dmeta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px}
+#detail .ddesc{margin-top:20px;font-size:14.5px;line-height:1.95;color:#26272d}
+#detail .dspec{margin-top:28px;border-top:1px solid var(--line)}
+#detail .drow{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+#detail .drow.col{flex-direction:column;gap:12px;align-items:stretch}
+#detail .dk{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;line-height:1.6;color:var(--blue);font-weight:700;flex:none;width:116px} /* fixed label column so every value starts at the same x */
+#detail .drow.col .dk{width:auto}
+#detail .dv{font-size:13.5px;line-height:1.7}
+#detail .dlinks{display:flex;flex-direction:column;gap:4px;min-width:0}
+#detail .dlinks a{color:var(--ink);font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+#detail .dlinks a:hover,#detail .dlinks a:focus-visible{color:var(--blue)}
+#detail .dv.tags{margin-top:0}
+#detail .ddate{color:#55565e;font-weight:400;letter-spacing:.06em}
+.steps{display:flex;flex-wrap:wrap;align-items:center;row-gap:10px}
+.steps .conn{width:20px;height:1px;background:rgba(11,11,13,.35);margin:0 8px;flex:none}
+.steps .st{display:inline-flex;align-items:center;flex:none}
+.steps .st .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--blue);background:var(--paper);flex:none}
+.steps .st .sl{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;margin-left:8px;white-space:nowrap}
+#detail .dnav{display:flex;gap:8px;margin-top:36px}
+#detail .dnav button{flex:1;border:1px solid var(--ink);border-color:var(--ink);background:transparent;background-color:transparent;color:var(--ink);-webkit-text-fill-color:var(--ink);appearance:none;-webkit-appearance:none;border-radius:999px;padding:0 16px;font-size:12px;font-weight:700;letter-spacing:.1em;min-height:44px}
+#detail .dnav button:hover,#detail .dnav button:focus-visible{background:var(--ink);background-color:var(--ink);color:#fff;-webkit-text-fill-color:#fff}
+#detail .dnav button:active{background:var(--ink);background-color:var(--ink);color:#fff;-webkit-text-fill-color:#fff}
+
+/* ---------- FULLSCREEN IMAGE VIEWER ---------- */
+#detail .dslide img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;z-index:300;background:#050508;display:none;overflow:hidden}
+#lightbox.open{display:block}
+#lightbox .lb-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;touch-action:none;overflow:hidden}
+#lightbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform-origin:center center;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;will-change:transform}
+#lightbox .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;z-index:2}
+#lightbox .lb-close svg{display:block;width:18px;height:18px}
+#lightbox .lb-close:hover,#lightbox .lb-close:focus-visible{background:var(--blue)}
+#lightbox .lb-hint{position:absolute;left:0;right:0;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(255,255,255,.72);pointer-events:none;z-index:2}
+
+/* ---------- WORKS — all text ink black #0B0B0D (inverted white-on-blue chips/buttons excepted) ---------- */
+#works .label,#works .label .no,#works h2.sec,#works .sec-jp,#works .works-count{color:var(--ink)}
+#works .cat-tabs button{color:var(--ink)}
+#works .cat-tabs button:hover,#works .cat-tabs button:focus-visible{color:var(--ink);border-color:var(--ink)}
+#works .cat-tabs button.on{color:#fff}
+#works .cat-tabs button .cnt{color:inherit}
+#works a,#works a:link,#works a:visited,#works a:hover,#works a:active{color:var(--ink)}
+.wcard,.wcard:link,.wcard:visited,.wcard:hover,.wcard:active{color:var(--ink)}
+.wcard .cap h3,.wcard .cap .yr,.wcard .cap p,.wcard .cap p b{color:var(--ink)}
+.wcard .tags span{color:var(--ink)}
+.wcard .tags span.b{color:#fff}
+#works .works-more{color:#fff}
+#detail .dno{color:var(--ink)}
+#detail .dk{color:var(--ink)}
+#detail .ddate{color:var(--ink)}
+#detail .dmeta,#detail .ddesc,#detail .dv{color:var(--ink)}
+#detail .dv.tags span{color:var(--ink)}
+#detail .dv.tags span.b,#detail .tags span.b{color:#fff}
+#detail .tags span{color:var(--ink)}
+
+@media (min-width:861px){
+  /* detail open on PC: only the panel + close button catch events, so the
+     right-hand works list keeps scrolling (and stays clickable) */
+  #detail{pointer-events:none}
+  #detail .scrim{display:none}
+  #detail .panel,#detail .dclose{pointer-events:auto}
+}
+@media (max-width:1100px){ nav.pills a{padding:0 13px;font-size:11px} .hero .orn .oc-lg{top:22%} .card{padding:40px 32px} .topbar{margin:-40px -32px 0} .hero .over{margin:20px -32px 0} .contactband{margin:0 -32px -40px;padding:48px 32px 56px} .contactband .over{margin:8px -32px 28px} }
+@media (max-width:860px){
+  .stage{display:block}
+  .visual{position:relative;width:100%;height:100vh;height:100dvh;min-height:min(560px,100dvh)}
+  .hero{padding-top:56px}
+  .hero .orn .oc-lg{width:96px;height:96px;right:3%;top:18%}
+  section{scroll-margin-top:64px}
+  .visual .big{font-size:clamp(38px,10vw,52px)}
+  .visual .bigwrap{top:74%;left:20px}
+  .visual .moon-wrap{width:min(58%,280px);top:40%}
+  .visual .phases{top:calc(40% + min(29vw,148px))}
+  .visual .moon-cap{display:none}
+  /* text decorations stay visible on mobile, scaled down and kept clear of each other */
+  .visual .v-code{font-size:9px;line-height:1.65}
+  .visual .v-code.tl{display:block;top:64px;left:16px;max-width:170px}
+  .visual .v-code.br{display:block;top:auto;bottom:118px;right:16px}
+  .visual .vert{display:block;right:8px;font-size:8.5px;letter-spacing:.3em}
+  .visual .tracks{display:flex;left:16px;right:16px;bottom:34px;font-size:8.5px;flex-wrap:wrap;row-gap:4px}
+  .visual .note{display:block;font-size:8.5px}
+  .visual .note[style*="right:24px"]{top:64px!important;right:16px!important}
+  .visual .note[style*="left:24px"]{left:16px!important}
+  .visual .orbit{width:150%}
+  .visual .star{display:none}
+  .works-grid .wcard.m-collapsed{display:none}
+  .works-more.show{display:block}
+  .scrollpane{margin-left:0;width:100%;padding:8px}
+  .card{padding:32px 20px}
+  .topbar{margin:-32px -20px 0}
+  section{margin-bottom:64px}
+  .works-grid{grid-template-columns:1fr;gap:60px}
+  .slist li{gap:10px}
+  .profile .phead{gap:16px}
+  .profile .picon{width:74px;height:74px}
+  .pdata li{gap:12px}
+  .pdata .pk{width:118px;font-size:10px}
+  .slist .sn{font-size:12px}
+  .slist .gauge i{width:17px}
+  .works-grid.single{grid-template-columns:1fr}
+  nav.pills{left:0;top:10px;padding:0 10px}
+  nav.pills a{padding:0 13px;font-size:11px;min-height:36px}
+  .hero .over{margin:16px -20px 0}
+  .contactband{margin:0 -20px -32px;padding:40px 20px 48px}
+  .contactband .over{margin:8px -20px 24px}
+  #detail .panel{left:8px;right:8px;width:auto;padding:72px 20px 28px}
+  #detail .dimg{height:36vh;max-height:36vh}
+  #detail .darr{width:32px;height:32px}
+  #detail .darr svg{width:13px;height:13px}
+  #detail .darr.prev{left:10px}
+  #detail .darr.next{right:10px}
+  #detail .dclose{top:16px;right:16px}
+  #detail .dnav button{color:#fff;border-color:var(--ink);background:var(--ink);background-color:var(--ink);-webkit-text-fill-color:#fff}
+  #detail .dnav button:hover,#detail .dnav button:focus-visible,#detail .dnav button:active{background:var(--blue);background-color:var(--blue);border-color:var(--blue);color:#fff;-webkit-text-fill-color:#fff}
+}
+@media (max-width:380px){
+  nav.pills{gap:5px;padding:0 8px}
+  nav.pills a{padding:0 10px;font-size:10.5px;letter-spacing:.1em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-top"><span>PORTFOLIO — ARCHIVE</span><span>FILE LOADING</span></div>
+  <div>
+    <div class="ld-name">Portfolio</div>
+    <div class="ld-pct"><span id="ldnum">0</span>%</div>
+    <div class="ld-bar"><i id="ldbar"></i></div>
+    <div class="ld-mono">MOON PHASE / ORBIT / CRESCENT / ECLIPSE — NAGOYA, JP</div>
+  </div>
+</div>
+
+<nav class="pills" aria-label="ページ内ナビゲーション">
+  <a href="#home" class="on">HOME</a>
+  <a href="#works">WORKS</a>
+  <a href="#profile">PROFILE</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+
+<div class="stage">
+
+  <!-- ===== LEFT : FIXED ANIMATION PANEL ===== -->
+  <aside class="visual" aria-hidden="true">
+    <div class="staff" style="top:15%"></div>
+    <div class="staff" style="top:58%;opacity:.55"></div>
+    <div class="hair" style="top:34%"></div>
+    <div class="hair" style="top:80%;opacity:.55"></div>
+    <svg class="bp-svg" id="bpSvg" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <g id="bpStatic">
+        <path d="M508 84 C511 102 518 109 536 112 C518 115 511 122 508 140 C505 122 498 115 480 112 C498 109 505 102 508 84 Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+        <path d="M84 596 C86 606 90 610 100 612 C90 614 86 618 84 628 C82 618 78 614 68 612 C78 610 82 606 84 596 Z" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1"/>
+        <path d="M64 168 H84 M74 158 V178 M520 470 H540 M530 460 V480" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
+      </g>
+      <g id="bpOrbitG"></g>
+      <g id="bpMoonG"></g>
+      <g id="bpPhaseG"></g>
+      <g id="bpWordG">
+        <text id="bpWord" class="bp-word" x="300" y="645" text-anchor="middle" font-size="62" letter-spacing="2" opacity="0.95">Lunagi</text>
+      </g>
+      <g id="bpLabelG"></g>
+    </svg>
+    <p class="v-code tl">[ blueprint — luna ]<br>WAXING / WANING<br>OUTLINE IN PROGRESS<br>LOOP 60s</p>
+    <span class="note" style="top:48px;right:24px">( moon / orbit )</span>
+    <span class="note" style="top:45%;left:24px">( x y )</span>
+    <div class="tracks"><span>MOON PHASE</span><span>00:00:000</span><span>ORBIT</span><span>00:00:000</span><span>CRESCENT</span></div>
+    <p class="v-code br">SUGIE RUNA<br>PORTFOLIO ARCHIVE<br>2026</p>
+    <p class="vert">MOON — LINE ARCHIVE</p>
+    <div class="gradbar top"></div>
+    <div class="gradbar bottom"></div>
+    <div class="grain"></div>
+  </aside>
+
+  <!-- ===== RIGHT : SCROLL ===== -->
+  <main class="scrollpane">
+    <div class="card">
+      <div class="topbar" aria-hidden="true"></div>
+
+      <!-- HERO -->
+      <section class="hero" id="home" style="margin-bottom:96px">
+        <div class="orn" aria-hidden="true">
+          <div class="oel"></div>
+          <div class="oc oc-lg"></div>
+          <div class="oc oc-sm"></div>
+          <svg class="ostar" style="right:4%;top:118px" width="56" height="56" viewBox="0 0 100 100"><path d="M50 2 C54 34 66 46 98 50 C66 54 54 66 50 98 C46 66 34 54 2 50 C34 46 46 34 50 2 Z" fill="none" stroke="#140FE0" stroke-width="1.5"/></svg>
+        </div>
+        <p class="label">Portfolio <span class="no">[ TOP ]</span></p>
+        <div class="over"><div class="marquee" aria-hidden="true"><span>portfolio&nbsp;*</span><span class="outline" data-text="portfolio&nbsp;*">portfolio&nbsp;*</span><span>portfolio&nbsp;*</span><span class="outline" data-text="portfolio&nbsp;*">portfolio&nbsp;*</span></div></div>
+        <h1 class="stmt">誰かの<em>記憶</em>に残る<br>デザインがしたい。</h1>
+        <p class="sub">名古屋を拠点に、グラフィック・エディトリアル・Web・イラストレーションを横断して制作してきたデザイナー、杉江るなの作品集です。</p>
+        <div class="meta"><span>BASE — <b>NAGOYA, AICHI</b></span><span>FIELD — <b>GRAPHIC / EDITORIAL / WEB / ILLUSTRATION</b></span><span>WORKS — <b id="metaWorks">6</b></span></div>
+        <div class="staffrule" aria-hidden="true">
+          <div class="lines"></div>
+          <div class="caps"><span>PH-01 — WAXING</span><span>00:00:000</span><span>PH-02 — FULL MOON</span><span>00:00:000</span><span>PH-03 — WANING</span><span>00:00:000</span><span>PH-04 — NEW MOON</span></div>
+        </div>
+        <div class="intro">
+          <p class="label">Introduction — はじめに</p>
+          <p class="tx">「誰かの記憶に残るデザインがしたい」これはわたしが最初にデザインを始めた高校一年生の時に立てた目標です。デザインを始めてから約7年、制作会社でデザイナーとして、パンフレットやWEBサイト、動画、ロゴ、空間デザインまで、一つのクライアントに対して媒体を横断したトータルのデザインを担当してきました。</p>
+          <p class="tx">現場で学んだのは、常にアンテナを張り続け、自分の感覚をアップデートしていくことの難しさと大切さでした。頑固なままの古い自分では目標を達成することは難しい。自分自身を刷新し、新しいアイデアに敏感な常に新しい自分が必要であることを学びました。</p>
+          <p class="tx">「誰かの記憶に残るデザインがしたい」この目標を達成するために、たくさん経験を積んで自分のスキルを磨いていき、常に新しい自分で誰かに寄り添うことを心がけてデザインに関わっていきたいと思っています。</p>
+        </div>
+      </section>
+
+      <!-- WORKS -->
+      <section id="works">
+        <p class="label reveal">All Works — <span id="worksRange">2024 / 2026</span> <span class="no" id="worksTotal">6 WORKS</span></p>
+        <h2 class="sec reveal">Works</h2>
+        <p class="sec-jp reveal" id="worksDesc">全6作品。カテゴリで絞り込めます</p>
+        <div class="cat-tabs" role="group" aria-label="作品カテゴリで絞り込み" id="catTabs">
+          <button type="button" class="on" data-cat="all">ALL<span class="cnt">06</span></button>
+          <button type="button" data-cat="total">TOTAL<span class="cnt">02</span></button>
+          <button type="button" data-cat="graphic">GRAPHIC<span class="cnt">01</span></button>
+          <button type="button" data-cat="editorial">EDITORIAL<span class="cnt">02</span></button>
+          <button type="button" data-cat="planning">MOVIE<span class="cnt">00</span></button>
+          <button type="button" data-cat="web">WEB<span class="cnt">00</span></button>
+          <button type="button" data-cat="illustration">ILLUSTRATION<span class="cnt">03</span></button>
+        </div>
+        <p class="works-count" id="worksCount">ALL — 6 WORKS</p>
+        <div class="works-grid" id="worksGrid"></div>
+        <button type="button" class="works-more" id="worksMore" aria-expanded="false">MORE</button>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="profile" id="profile">
+        <p class="label reveal">Profile <span class="no">ABOUT</span></p>
+        <h2 class="sec reveal">Profile</h2>
+        <div class="phead">
+          <img class="picon" src="assets/8d819997b978.png" alt="杉江るなのプロフィールアイコン（旧ポートフォリオより）" width="176" height="176">
+          <div class="pname">Sugie Runa<small>杉江るな</small></div>
+        </div>
+        <ul class="pdata">
+          <li><span class="pk">FROM — 出身</span><span class="pv2">愛知県名古屋市</span></li>
+          <li><span class="pk">BLOOD TYPE — 血液型</span><span class="pv2">A型</span></li>
+          <li><span class="pk">MBTI</span><span class="pv2">ENTP-A</span></li>
+        </ul>
+        <p class="label" style="margin-top:44px">Personal History — 来歴</p>
+        <ul class="timeline">
+          <li><span class="ty">2019.04</span><span>名古屋市立工芸高等学校 デザイン科 入学</span></li>
+          <li><span class="ty">2020.03</span><span>高校生デザインコンテスト2020＜バッグ部門＞</span><span class="award">入賞</span></li>
+          <li><span class="ty">2021.12</span><span>第10回 献血ポスターコンペティション＜高校生の部＞</span><span class="award">優秀賞</span></li>
+          <li><span class="ty">2022.03</span><span>名古屋市立工芸高等学校 デザイン科 卒業</span></li>
+          <li><span class="ty">2022.04</span><span>広告デザイン専門学校 広告デザイン科 ビジュアルデザイン専攻 入学</span></li>
+          <li><span class="ty">2024.03</span><span>広告デザイン専門学校 広告デザイン科 ビジュアルデザイン専攻 卒業</span></li>
+          <li><span class="ty">2024.04</span><span>（株）DUAL DESIGN DEPT. デザイナーとして入社</span></li>
+          <li><span class="ty">2026.04</span><span>（株）DUAL DESIGN DEPT. 退社</span></li>
+        </ul>
+        <div class="achieve">
+          <p class="label">Achievements — 実績</p>
+          <ul class="alist">
+            <li><span class="y">2020.03</span><span>高校生デザインコンテスト2020＜バッグ部門＞入賞</span><span class="mark">● AWARD</span></li>
+            <li><span class="y">2021.12</span><span>第10回 献血ポスターコンペティション＜高校生の部＞優秀賞 — 東海北陸の学校・献血ルームに掲載（WORK 06）</span><span class="mark">● AWARD</span></li>
+            <li><span class="y">2021.12</span><span>名古屋市依頼・放置自転車防止啓発ポスター — 市内公共交通機関・公共施設に掲載（2022.05〜／WORK 07）</span><span class="mark">● PUBLIC</span></li>
+            <li><span class="y">2023.06</span><span>個人依頼のヘアカタログ雑誌「style book」をデータ制作から印刷入稿まで担当</span><span class="mark">● CLIENT</span></li>
+            <li><span class="y">2024.04</span><span>理美容甲子園メインロゴ作成（WORK 15）</span><span class="mark">● WORK</span></li>
+            <li><span class="y">2025.02</span><span>2026年度愛知美容専門学校入学案内パンフレット・WEBサイト作成（WORK 01）</span><span class="mark">● WORK</span></li>
+            <li><span class="y">2025.11</span><span>名古屋ホスピタリティ・アカデミー学科紹介MOVIE作成（WORK 17）</span><span class="mark">● WORK</span></li>
+            <li><span class="y">2026.02</span><span>2027年度愛知美容専門学校入学案内パンフレット・WEBサイト作成（WORK 02）</span><span class="mark">● WORK</span></li>
+          </ul>
+        </div>
+        <div class="skills">
+          <p class="label">Skills — Tools <span class="no">PROFICIENCY / 5</span></p>
+          <ul class="slist">
+            <li><span class="sn">Illustrator</span><span class="gauge" role="img" aria-label="習熟度 5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="slv">LV 5</span></li>
+            <li><span class="sn">CLIP STUDIO PAINT</span><span class="gauge" role="img" aria-label="習熟度 5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="slv">LV 5</span></li>
+            <li><span class="sn">Photoshop</span><span class="gauge" role="img" aria-label="習熟度 4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="slv">LV 4</span></li>
+            <li><span class="sn">InDesign</span><span class="gauge" role="img" aria-label="習熟度 4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="slv">LV 4</span></li>
+            <li><span class="sn">XD</span><span class="gauge" role="img" aria-label="習熟度 3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="slv">LV 3</span></li>
+            <li><span class="sn">Blender</span><span class="gauge" role="img" aria-label="習熟度 3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="slv">LV 3</span></li>
+            <li><span class="sn">Dreamweaver</span><span class="gauge" role="img" aria-label="習熟度 2 / 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="slv">LV 2</span></li>
+            <li><span class="sn">Premiere Pro</span><span class="gauge" role="img" aria-label="習熟度 3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="slv">LV 3</span></li>
+            <li><span class="sn">After Effects</span><span class="gauge" role="img" aria-label="習熟度 3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="slv">LV 3</span></li>
+            <li><span class="sn">WordPress</span><span class="gauge" role="img" aria-label="習熟度 3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="slv">LV 3</span></li>
+            <li><span class="sn">Firebase</span><span class="gauge" role="img" aria-label="習熟度 2 / 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="slv">LV 2</span></li>
+            <li><span class="sn">CSS</span><span class="gauge" role="img" aria-label="習熟度 2 / 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="slv">LV 2</span></li>
+          </ul>
+        </div>
+        <div class="skills">
+          <p class="label">Favourite Things</p>
+          <div class="favs">
+            <div><p class="fk">01</p><img class="fic" src="assets/dece9f1a242d.png" alt="ペンで線を描くイラストのアイコン（旧ポートフォリオより）"><p class="fv">イラスト</p></div>
+            <div><p class="fk">02</p><img class="fic" src="assets/2c310ac607a0.png" alt="スニーカーのアイコン（旧ポートフォリオより）"><p class="fv">散歩</p></div>
+            <div><p class="fk">03</p><img class="fic" src="assets/768c074037b0.png" alt="うさぎのぬいぐるみのアイコン（旧ポートフォリオより）"><p class="fv">ぬいぐるみ</p></div>
+            <div><p class="fk">04</p><img class="fic" src="assets/f2de87f248de.png" alt="携帯ゲーム機のアイコン（旧ポートフォリオより）"><p class="fv">ゲーム</p></div>
+            <div><p class="fk">05</p><img class="fic" src="assets/bb11b09f87c1.png" alt="スーツケースのアイコン"><p class="fv">旅行</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" style="margin-bottom:0">
+        <div class="contactband">
+          <p class="label" style="color:#fff">Contact <span class="no" style="color:#fff">[ END ]</span></p>
+          <div class="over"><div class="marquee" aria-hidden="true"><span>portfolio&nbsp;*</span><span class="o" data-text="portfolio&nbsp;*">portfolio&nbsp;*</span><span>portfolio&nbsp;*</span><span class="o" data-text="portfolio&nbsp;*">portfolio&nbsp;*</span></div></div>
+          <p>お仕事のご依頼・ご相談は下記の連絡先までお願いいたします。グラフィック、エディトリアル、Web、イラストレーションの制作に対応します。</p>
+          <div class="cmail">
+            <p class="pk">MAIL — お問い合わせ</p>
+            <p class="pv"><a href="mailto:nallunagi@gmail.com">nallunagi@gmail.com</a></p>
+          </div>
+          <div class="foot"><span>© SUGIE RUNA</span><span><a href="mailto:nallunagi@gmail.com">nallunagi@gmail.com</a></span><span>NAGOYA, JAPAN</span><span>PORTFOLIO 2026</span></div>
+          <div class="gradbar" aria-hidden="true"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ===== DETAIL ===== -->
+<div id="detail" role="dialog" aria-modal="true" aria-label="作品詳細">
+  <div class="scrim" id="dscrim"></div>
+  <div class="panel" id="dpanel">
+    <div class="dimg" id="dimgWrap"><div class="dtrack" id="dtrack"><div class="dslide"><img id="dimg" src="assets/c2bf37f5cf15.webp" alt=""></div></div><button class="darr prev" id="dimgPrev" type="button" aria-label="前の画像"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.5 4.5 7 12 14.5 19.5"/></svg></button><button class="darr next" id="dimgNext" type="button" aria-label="次の画像"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9.5 4.5 17 12 9.5 19.5"/></svg></button><span class="dpos" id="dpos"></span></div>
+    <div class="dthumbs" id="dthumbs" role="group" aria-label="画像切り替え"></div>
+    <p class="dno" id="dno"></p>
+    <h3 id="dtitle"></h3>
+    <div class="dmeta" id="dmeta"></div>
+    <p class="ddesc" id="ddesc"></p>
+    <div class="dspec">
+      <div class="drow" id="droleRow" style="display:none"><span class="dk">ROLE<br>担当</span><span class="dv" id="drole"></span></div>
+      <div class="drow"><span class="dk">SIZE / MEDIUM<br>サイズ・媒体</span><span class="dv" id="dsize"></span></div>
+      <div class="drow"><span class="dk">TOOLS<br>使用ツール</span><span class="dv tags" id="dtools"></span></div>
+      <div class="drow" id="dlinkRow" style="display:none"><span class="dk">LINK<br>関連リンク</span><span class="dv dlinks" id="dlinks"></span></div>
+      <div class="drow col"><span class="dk">SCHEDULE — 制作スケジュール <span class="ddate" id="ddate"></span></span><div class="steps" id="dsteps"></div></div>
+    </div>
+    <div class="tags" id="dtags" style="margin-top:16px"></div>
+    <div class="dnav">
+      <button id="dprev" type="button">← PREV</button>
+      <button id="dlist" type="button">WORKS 一覧へ</button>
+      <button id="dnext" type="button">NEXT →</button>
+    </div>
+  </div>
+  <button class="dclose" id="dclose" type="button" aria-label="閉じる">×</button>
+</div>
+
+<!-- ===== FULLSCREEN IMAGE ===== -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="画像を拡大表示">
+  <div class="lb-stage" id="lbStage"><img id="lbImg" src="assets/c2bf37f5cf15.webp" alt=""></div>
+  <button class="lb-close" id="lbClose" type="button" aria-label="拡大表示を閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"/></svg></button>
+  <p class="lb-hint">PINCH / DOUBLE TAP TO ZOOM</p>
+</div>
+
+<script>
+var WORKS=[
+{n:1,t:"卒業制作展「気づいちゃった展」",en:"Graduation Exhibition",cat:"GRAPHIC",year:"2021",ym:"2021.11",type:"学校課題",img:"assets/aac18b740b15.webp",desc:"名古屋市立工芸高等学校デザイン科の卒業制作展。何気ない日常にあるデザインの意味や面白さに気づいてもらう展示で、DM・ポスター・展示MAP・案内看板を制作。パースのついたイラスト表現とカラフルな色使いがポイント。",tags:["Graphic","Poster","DM"],g:"graphic"},
+{n:2,t:"放置自転車防止啓発ポスター",en:"Bicycle Parking Poster",cat:"GRAPHIC",year:"2021",ym:"2021.12",type:"依頼（KDO活動）",img:"assets/5802ce499e2d.webp",desc:"名古屋市からの依頼で制作した放置自転車問題の啓発ポスター。自転車をよく利用する学生をターゲットに、漫画のようなビジュアルと鮮やかな配色、手書き文字とゆるいイラストで足を止めてもらう工夫をした。2022年5月より名古屋市内の公共交通機関や公共施設に掲載。",tags:["Graphic","Poster","Public"],g:"graphic"},
+{n:3,t:"献血ポスターコンペティション",en:"Blood Donation Poster",cat:"GRAPHIC",year:"2021",ym:"2021.12",type:"自主制作",img:"assets/9770aedfacaa.webp",desc:"第10回献血ポスターコンペティション 東海北陸部門＜高校生の部＞優秀賞。ピクトグラムとグリッドをメインに使ったビジュアルで、献血をもっと多くの人に理解してもらいたいという思いで制作。東海北陸の小学校・中学校・高校・献血ルームへ掲載された。",tags:["Graphic","Poster","Award"],g:"graphic"},
+{n:4,t:"タイポグラフィ",en:"Typography — STEP",cat:"GRAPHIC",year:"2022",ym:"2022.11",type:"学校課題",img:"assets/f0c40fdf2c75.webp",desc:"螺旋階段の間取り図から着想を得て、階段の間取り図記号でA to Zのタイポグラフィを作成し、ポスター化。実際の間取り図のイメージを崩さないようモノクロで表現し、実際に使える階段として成立するよう細かい修正を重ねた。",tags:["Graphic","Typography","Mono"],g:"graphic"},
+{n:5,t:"HMV 販売促進ポスター",en:"The music / A song",cat:"GRAPHIC",year:"2022",ym:"2022.12",type:"学校課題",img:"assets/03933b2b71fd.webp",desc:"CD・レコード会社HMVとのコラボレーション企画。販売促進ポスターを、コーポレートカラーである黒とマゼンタで統一し、企業の持つクールなイメージを表現。歌詞を流し込む表現で、音楽という目に見えないものを可視化した二連作。",tags:["Graphic","Poster","Black × Magenta"],g:"graphic"},
+{n:6,t:"style book（ヘアカタログ雑誌）",en:"style book",cat:"EDITORIAL",year:"2023",ym:"2023.06",type:"個人依頼",img:"assets/5329e7b668c0.webp",desc:"美容学生から個人依頼を受けた、就職活動用のA4サイズヘアカタログ雑誌。ファッション雑誌のような仕上がりという要望に応え、全体の雰囲気をナチュラル×ピュアに統一。データ制作からインターネット印刷の入稿作業まで担当した。",tags:["Editorial","Magazine","Client Work"],g:"editorial"},
+{n:7,t:"観光記事（KELLY「あの町この町」）",en:"Tourism Editorial",cat:"EDITORIAL",year:"2023",ym:"2023.06",type:"学校課題",img:"assets/0d380eb5114c.webp",desc:"東海地方をメインにした観光雑誌「KELLY」の定番企画「あの町この町」のリニューアル課題。元の雑誌のイメージを崩さないよう、「暮らすようにめぐる」をコンセプトに抜け感のあるデザインを目指した。実際の雑誌と同じ文字指定やマージン設定など、制約の厳しい中での制作。",tags:["Editorial","Magazine"],g:"editorial"},
+{n:8,t:"住宅記事（コンパクトな家）",en:"Housing Editorial",cat:"EDITORIAL",year:"2023",ym:"2023.05",type:"学校課題",img:"assets/f2997af74d7e.webp",desc:"誌面のリデザイン課題。記事の内容が「無駄なものを省く、コンパクトな家」なので、画面の整理とすっきりとした見やすさを意識し、余白のあるデザインを目指した。コンテンツの多さとイラストの使い方に悩みながらも、全てグリッドで整理することでまとまりを出した。",tags:["Editorial","Grid"],g:"editorial"},
+{n:9,t:"CIデザイン（架空インテリア雑貨ブランド）",en:"CI Design",cat:"MOVIE / WEB",year:"2022",ym:"2022.09",type:"学校課題",img:"assets/fb5d8d18764c.webp",desc:"一から架空の会社を設立し、CIを確立させて商品や企画を展開した企画デザイン。「わたしだけの」をコンセプトにした唯一無二のインテリア雑貨ブランドで、セミオーダーを取り入れた。商品ビジュアルは3Dで作成。",tags:["Movie","CI","3D"],g:"planning"},
+{n:10,t:"幼稚園ロゴ リデザイン",en:"Kindergarten Redesign",cat:"ADVERTISING",year:"2022",ym:"2022.05",type:"学校課題",img:"assets/7583b37366f6.webp",desc:"自分が通っていた幼稚園のシンボルマーク・ロゴマークをリデザイン。園名のお茶の花からイメージされる緑をメインカラーとし、学年カラーを取り入れた。名刺・封筒・シール帳・送迎バス・通園バッグへの展開まで企画した。",tags:["Advertising","Logo","Branding"],g:"planning"},
+{n:11,t:"コメダ珈琲店 企画提案",en:"Komeda Campaign",cat:"COMMUNICATION",year:"2023",ym:"2023.07",type:"学校課題",img:"assets/15a512e8a103.webp",desc:"コメダ珈琲店に新しいキャンペーン企画を提案する授業で企画書を作成し、プレゼンを行なった。これまで一台しかなかったキッチンカーに焦点を当て、テイクアウトにもっと力を入れるアイデアを考案。キャンペーンロゴとキッチンカーのデザインから、テイクアウト限定商品、SNSキャンペーンまで設計した。",tags:["Movie","Campaign","Presentation"],g:"planning"},
+{n:12,t:"かき氷サイトデザイン",en:"Shaved Ice Website",cat:"WEB",year:"2023",ym:"2023.07",type:"学校課題",img:"assets/3b56a169b16a.webp",desc:"一から架空のかき氷店を想定して制作した公式Webサイト。スマートフォンからの閲覧を想定して作成した。夏に食べるかき氷に感じる爽やかで刹那的な物から、コンセプトは「夏休み」に設定。",tags:["Web","Smartphone"],g:"web"},
+{n:13,t:"夏のイラスト",en:"Summer Illustration",cat:"ILLUSTRATION",year:"2021",ym:"2021.07",type:"自主制作",img:"assets/3f1dc1937489.webp",desc:"高校生イラストコンペティション応募作品。テーマ「春夏秋冬」から「夏」を選択し、夏のある日の一面を切り取ったような、爽やかさよりも生活感のある表現を目指した。テーマカラーは青。あえてザラザラした質感のペンと筆跡を残すタッチ、画用紙のテクスチャで空気感を出した。",tags:["Illustration","Blue","Texture"],g:"illustration"},
+{n:14,t:"広告ポスター（英会話）",en:"English School Poster",cat:"ILLUSTRATION",year:"2023",ym:"2023.05",type:"学校課題",img:"assets/26dc5c69494c.webp",desc:"英会話に行きたくなるようなキャッチコピーを作成し、そのコピーにふさわしいポスターを制作。コピーは「英語は毎日使える資格です。」パースを使用したイラストレーションをメインビジュアルに、前向きな気持ちで英会話を始めてもらうためポップな配色にした。",tags:["Illustration","Poster","Copy"],g:"illustration"},
+{n:15,t:"TRPG立ち絵イラスト・ディスプレイ",en:"TRPG Character",cat:"ILLUSTRATION",year:"2022",ym:"2022.10",type:"自主制作",img:"assets/bb2b2488f30f.webp",desc:"TRPG「CoC ステガノグラフィ」で使用した立ち絵イラスト。キャラクター設定（保健室の先生／ダウナーな雰囲気／大雑把で面倒くさがり屋）からデザインを書き起こし、世界観の設定に合わせて立ち絵とキャラクター紹介を一体化させたディスプレイも作成した。",tags:["Illustration","Character"],g:"illustration"},
+{n:16,t:"バイク（YAMAHA MT-03）",en:"YAMAHA MT-03",cat:"ILLUSTRATION",year:"2023",ym:"2023.07",type:"自主制作",img:"assets/1afffdccc03c.webp",desc:"YAMAHA MT-03 / ABS 2023年モデル（マットダークグレーメタリック8）のイラストレーション。インターネットでバイクを眺めていたら目に止まり、描くしかないと思った一枚。エンジン部分の複雑な重なり合いとタイヤの遠近感に苦労しながら、金属の質感を描いた。",tags:["Illustration","Vehicle"],g:"illustration"},
+{n:17,t:"JAGDA国際学生ポスターアワード2023",en:"JAGDA — share",cat:"ILLUSTRATION",year:"2023",ym:"2023.07",type:"自主制作",img:"assets/ae7463a5060b.webp",desc:"JAGDA国際学生ポスターアワード2023応募作品。テーマ「share」から「共生」に焦点を当て、人間と植物との最初のシェアを思い出すような純粋な表現を目指した。左上から光が降り注ぐライティングで神秘さを表し、イエローの差し色で生命の存在感を際立たせた。",tags:["Illustration","Poster","Competition"],g:"illustration"},
+{n:18,t:"2026年度愛知美容専門学校 入学案内パンフレット・WEBサイト",en:"AIBI 2026 — School Guide",cat:"EDITORIAL",year:"2025",ym:"2025.02",type:"実務",img:"assets/c2bf37f5cf15.webp",desc:"一年を通して、トータルのデザインを担当。パンフレットの撮影ディレクションからページデザイン、WEBサイトのデザイン・コーディング・運営、学校紹介MOVIEやOCショートMOVIE、DM・ポスター、公式LINE・SNS運用、学祭メインロゴとOP MOVIEまで、学校の魅力を届けるデザインを横断して手がけた。",tags:["Editorial","Pamphlet","Web","Movie"],g:"editorial",total:true,imgs:["assets/c2bf37f5cf15.webp","assets/098a42a4346e.webp",{type:"video",src:"assets/56ace0702b3a.mp4",poster:"assets/984228a8850c.webp"},"assets/dcd88380e39d.webp","assets/32acffa5c413.webp"]},
+{n:19,t:"2027年度愛知美容専門学校 入学案内パンフレット・WEBサイト",en:"AIBI 2027 — School Guide",cat:"EDITORIAL",year:"2026",ym:"2026.02",type:"実務",img:"assets/adf3c5d51624.webp",desc:"一年を通して、トータルのデザインを担当。80周年の節目に合わせ、パンフレットの撮影ディレクションからページデザイン、WEBサイトのデザイン・コーディング・運営、学校紹介MOVIEやOCショートMOVIE、DM・ポスター、公式LINE・SNS運用、学祭メインロゴとOP MOVIEまで、学校の魅力を届けるデザインを横断して手がけた。",tags:["Editorial","Pamphlet","Web","Movie"],g:"editorial",total:true,imgs:["assets/adf3c5d51624.webp","assets/a61ba32e21d4.webp","assets/154bb7ff35f5.webp","assets/68fcabbcb92a.webp",{type:"video",src:"assets/4fc271e81f80.mp4",poster:"assets/4c56f84a48f8.webp",loop:true},{type:"video",src:"assets/933cd285af3a.mp4",poster:"assets/54146be9a42c.webp",loop:true},{type:"video",src:"assets/1106781c1d8c.mp4",poster:"assets/9d0585eea34b.webp",loop:true}]},
+{n:20,t:"llege Instagram運用",en:"llege — Instagram",cat:"GRAPHIC",year:"2024",ym:"2024.06",type:"実務",img:"assets/9b4ede4a1fe4.webp",desc:"美容に関する情報や東海地区のグルメ＆お出かけスポットを発信するサイトの公式Instagramの運用、デザイン雛形作成。投稿ごとに内容が変わっても統一感を保てるよう、雛形として使えるデザインを整えた。サイトの世界観をSNSでも伝えられるよう、情報の見せ方を意識して制作した。",tags:["Graphic","Instagram","SNS"],g:"graphic",imgs:["assets/9b4ede4a1fe4.webp","assets/cc392ce8af2a.webp","assets/5b04ac039f86.webp","assets/05ebaa077028.webp","assets/7e474b513a40.webp"]},
+{n:21,t:"キャラクターデザイン資料",en:"Character Design Sheet",cat:"ILLUSTRATION",year:"2025",ym:"2025.04",type:"実務",img:"assets/0f93cc46df52.webp",desc:"キャラクターデザイン資料の制作。キャラクターの性格に合わせて、持ち物や生活までデザインした。設定が伝わるよう、キャラクターそのものだけでなく、その人物らしさがにじむ要素まで含めて描き起こした。",tags:["Illustration","Character Design"],g:"illustration",imgs:["assets/0f93cc46df52.webp","assets/37d6a4d19c3d.webp"]},
+{n:22,t:"漫画作成",en:"Magazine",cat:"ILLUSTRATION",year:"2026",ym:"2026.02",type:"実務",img:"assets/5e3a06e81bc8.webp",desc:"白黒原稿の作成。背景や画面の構成を描き込み、誌面として読み進められる見せ方を意識して仕上げた。",tags:["Illustration","Magazine"],g:"illustration",imgs:["assets/5e3a06e81bc8.webp","assets/37078f795453.webp","assets/a86eb81e3521.webp","assets/c13502f2b742.webp"]},
+{n:23,t:"立ち絵イラスト制作",en:"Standing Illustration",cat:"ILLUSTRATION",year:"2026",ym:"2026.11",type:"実務",img:"assets/055df9619f65.webp",desc:"クライアントのご希望をヒアリングし、男性キャラクターのデザインから、イラスト制作まで担当。",tags:["Illustration","Character"],g:"illustration",imgs:["assets/055df9619f65.webp"]},
+{n:24,thumbTop:true,t:"DUAL DESIGN DEPT. WEBサイトリニューアル",en:"DUAL Website Renewal",cat:"WEB",year:"2026",ym:"2026.03",type:"実務",img:"assets/2be69a9fa117.webp",desc:"デザイン制作会社のWEBサイトを10年ぶりにリニューアル。公式Instagramの運用に加え、新たな事業であるレンタルスペースの設計からロゴデザインまでを担当した。WEB・SNS・空間を横断し、会社の「今」を届けるデザインをトータルで手がけた。",tags:["Web","Renewal","Instagram"],g:"web",total:true,imgs:["assets/2be69a9fa117.webp","assets/72d322239e73.webp","assets/3386ac1a1971.webp","assets/0decd8ac52ea.webp","assets/bdfb9986e808.webp","assets/fe7a3c40e2f6.webp",{type:"video",src:"assets/d6d155a532a8.mp4",poster:"assets/0373fd69d724.webp"}]},
+{n:25,t:"HAIMS空間デザイン（DUAL改装）",en:"HAIMS — Space Design",cat:"SPACE DESIGN",year:"2026",ym:"2026.04",type:"実務",img:"assets/3727202ff333.webp",desc:"デザイン制作会社の新たな事業として立ち上げたレンタルスペース「HAIMS」の空間デザイン。Blenderで間取りを3Dモデリングし、完成イメージを共有しながら設計を進めた。造作物のデザインから平面図、WEB更新まで、空間と発信の両面を担当した。",tags:["Movie","Space Design","3D"],g:"planning",imgs:["assets/3727202ff333.webp","assets/9bf34f9e2625.webp","assets/f88c9f29125b.webp","assets/581639fd9a34.webp","assets/43c5f601a6fe.webp","assets/e6b4ba57de57.webp","assets/b85735bae3d2.webp","assets/76312fef75c4.webp"]},
+{n:26,t:"名古屋ホスピタリティ・アカデミー 学科紹介MOVIE",en:"Hospitality Academy Movie",cat:"MOVIE",year:"2025",ym:"2025.11",type:"実務",img:"assets/a5b681b65a4d.webp",desc:"名古屋ホスピタリティ・アカデミーの学科紹介ショートMOVIE。撮影ディレクションとスケジュール管理、絵コンテ作成から編集までを一貫して担当した。学科ごとの魅力を短い尺で伝えるため、テンポと見せ場の設計にこだわった。",tags:["Movie","Direction"],g:"planning",imgs:[{type:"video",src:"assets/7ae2a363d48c.mp4",poster:"assets/a5b681b65a4d.webp"},{type:"video",src:"assets/62ddb31f5f34.mp4",poster:"assets/6ccd1d7284bb.webp"},{type:"video",src:"assets/85ef63bdbe50.mp4",poster:"assets/63c674296f49.webp"}]},
+{n:27,t:"AIBIFESメインロゴ",en:"AIBIFES Main Logo",cat:"GRAPHIC",year:"2025",ym:"2025.10",type:"実務",img:"assets/04b9613af688.webp",desc:"愛知美容専門学校の学祭「AIBIFES」のメインロゴデザイン。ポップで楽しい雰囲気を軸に、学生の熱量が伝わるビジュアルを目指した。ポスターや動画など、学祭全体の顔として展開されるロゴである。",tags:["Graphic","Logo","Festival"],g:"graphic",imgs:["assets/04b9613af688.webp","assets/9ac273b6432f.webp"]},
+{n:28,t:"Eily ily Instagramリール",en:"Eily ily — Instagram Reels",cat:"MOVIE",year:"2025",ym:"2025.09",type:"実務",img:"assets/6987ae2063c5.webp",desc:"ビビッドカラーの多幸感あふれる販促リール動画。撮影アシスタントからデザイン、編集までを担当した。Instagramのフィードで目を引く色使いと、短い尺でも伝わる構成を意識して制作した。",tags:["Movie","Instagram","Reels"],g:"planning",imgs:["assets/6987ae2063c5.webp",{type:"video",src:"assets/ce09d7f818fa.mp4",poster:"assets/db1ff28c269d.webp"},{type:"video",src:"assets/6d40ce459ab4.mp4",poster:"assets/8c7c55394a59.webp"},{type:"video",src:"assets/bd7852f83f6b.mp4",poster:"assets/515a49e3ec20.webp"},{type:"video",src:"assets/6231c3c5a4c6.mp4",poster:"assets/18d59fd7236e.webp"}]},
+{n:29,t:"愛知美容専門学校 学校紹介MOVIE",en:"AIBI School Movie",cat:"MOVIE",year:"2025",ym:"2025.04",type:"実務",img:"assets/5d148e6bfdec.webp",desc:"愛知美容専門学校の学校紹介MOVIE。撮影ディレクションから編集、デザインまでを担当した。学校の雰囲気と学生の表情を軸に、入学を検討する人に届く映像を目指した。本編はYouTubeでも公開されている。",tags:["Movie","Direction"],g:"planning",imgs:["assets/5d148e6bfdec.webp",{type:"video",src:"assets/68f08a82bdda.mp4",poster:"assets/ccf7f14df288.webp"}]},
+{n:30,t:"ルシード決起大会メインロゴ",en:"Lucide Main Logo",cat:"GRAPHIC",year:"2025",ym:"2025.02",type:"実務",img:"assets/9fc551873250.webp",desc:"美容院の団体であるルシードが開催する決起大会のメインロゴデザイン。大会の顔となるロゴとして、会場や配布物など幅広い展開を想定して制作した。イベントの熱量と一体感が伝わるビジュアルを目指した。",tags:["Graphic","Logo","Event"],g:"graphic",imgs:["assets/9fc551873250.webp","assets/7cfe57a38860.webp","assets/a4b886093b74.webp","assets/f55ca3562d25.webp","assets/b8dd93c507f0.webp"]},
+{n:31,t:"orgablanca movie",en:"orgablanca movie",cat:"MOVIE",year:"2024",ym:"2024.07",type:"実務",img:"assets/b3a41b4127cd.webp",desc:"orgablancaのムービー制作。撮影アシスタントと編集作業を担当した。『Stunningly romantic』をテーマに、フェミニンだけど可愛いだけじゃない、女性の芯の強さを表現するCollectionの世界観を映像で伝えるため、カットのつながりとテンポを意識して仕上げた。",tags:["Movie","Edit"],g:"planning",imgs:["assets/b3a41b4127cd.webp",{type:"video",src:"assets/9fedd124d827.mp4",poster:"assets/d82bafb482d6.webp"},"assets/e218b5a17326.webp",{type:"video",src:"assets/c309975e4ad0.mp4",poster:"assets/541c19f9f8f4.webp"},"assets/04dd443269ee.webp"]},
+{n:32,t:"愛知美容専門学校OCノベルティ",en:"AIBI OC Novelties",cat:"GRAPHIC",year:"2024",ym:"2024.06",type:"実務",img:"assets/7030475edf17.webp",desc:"専門学校の夏季特別オープンキャンパスで配布するノベルティのデザイン。ステッカーやペットボトル、コンパクトミラー、バスソルトなど複数のアイテムを手がけた。デザインから発注、入稿までを一貫して担当した。",tags:["Graphic","Novelty","Package"],g:"graphic",imgs:["assets/7030475edf17.webp","assets/b61bd73d2b90.webp","assets/44dbebf7f6d5.webp","assets/2f856476dba7.webp",{type:"video",src:"assets/b3179be5152b.mp4",poster:"assets/c93700c8951c.webp"}]},
+{n:33,t:"理美容甲子園メインロゴ",en:"Ribiyou Koshien Logo",cat:"GRAPHIC",year:"2024",ym:"2024.04",type:"実務",img:"assets/f25ff2d054c4.webp",desc:"理美容甲子園のメインロゴデザイン。入社直後に担当した、大会の顔となるロゴである。競技に挑む学生の熱量が伝わるビジュアルを目指して制作した。",tags:["Graphic","Logo","Event"],g:"graphic",imgs:["assets/f25ff2d054c4.webp","assets/c2450801a6f9.webp","assets/ba1288130185.webp","assets/8eb1d43241f2.webp"]},
+{n:34,t:"あっぱれだこ リデザイン",en:"Apparedako Redesign",cat:"TOTAL / PACKAGE",year:"2024",ym:"2024.02",type:"学校課題",img:"assets/9202472a99a5.webp",desc:"あっぱれだこのリデザイン提案。現地視察からアイデア提案、デザイン、プレゼンテーションまでを行った。WEB・パッケージ・店舗を横断し、ブランド全体の見え方をトータルで再設計する提案である。",tags:["Editorial","Branding","Package"],g:"editorial",total:true,imgs:["assets/9202472a99a5.webp","assets/076284b00e06.webp","assets/2d02524e92a9.webp","assets/4ba457ae677d.webp","assets/faff6e0ca5dc.webp","assets/351a615d0c8e.webp","assets/72320f93c215.webp","assets/49a631e19a06.webp","assets/0a2c7b31a68b.webp","assets/10ab1e259c45.webp","assets/d8be65f7d632.webp","assets/0aac09e1d780.webp","assets/448c5f4407a9.webp","assets/5e0d9c1be875.webp","assets/72ed432d72c4.webp","assets/057a05db2c4b.webp","assets/b88649d795fa.webp","assets/a23e2697789b.webp"]},
+{n:35,thumbTop:true,t:"かき氷サイトデザイン",en:"Kakigori Website",cat:"WEB",year:"2023",ym:"2023.07",type:"学校課題",img:"assets/4a108d00691e.webp",desc:"架空のかき氷店の公式サイトデザイン。コンセプトは「夏休み」で、スマホでの閲覧を想定して設計した。涼しさと楽しさが伝わる色使いで、店の世界観を表現した。",tags:["Web","Smartphone"],g:"web",imgs:["assets/4a108d00691e.webp","assets/1925b41bcc75.webp"]},
+{n:36,thumbTop:true,t:"umo CIデザイン・WEBサイト",en:"umo. — CI & Website",cat:"WEB",year:"2022",ym:"2022.09",type:"学校課題",img:"assets/4343473cceea.webp",desc:"架空のインテリア雑貨ブランド「umo.」のCIデザイン。「わたしだけのお部屋、わたしだけのもの」をコンセプトに、セミオーダーで人と被らない雑貨を提案した。商品ビジュアルは3Dで制作し、ブランドサイトまで展開した。",tags:["Web","CI","3D"],g:"web",imgs:["assets/4343473cceea.webp"]},
+{n:37,t:"タイポグラフィ",en:"Typography",cat:"GRAPHIC",year:"2022",ym:"2022.11",type:"学校課題",img:"assets/a992a08fe758.webp",desc:"螺旋階段の間取り図記号からA to Zのフォントを作成し、ポスター化した作品。身近な記号の形を文字へ翻訳する試みである。実際の図面で使われる線や記号の技法を取り入れ、図面としての見え方を保ちながら文字として読める形を探った。モノクロで統一し、形そのものの面白さを見せた。",tags:["Graphic","Typography","Mono"],g:"graphic",imgs:["assets/a992a08fe758.webp","assets/e7fa58e2793d.webp"]},
+{n:38,t:"献血ポスターコンペティション",en:"Blood Donation Poster",cat:"GRAPHIC",year:"2021",ym:"2021.12",type:"自主制作",img:"assets/3c97337bcda8.webp",desc:"第10回献血ポスターコンペティション東海北陸部門・高校生の部で優秀賞を受賞した作品。ピクトグラムとグリッドで、献血の大切さを端的に伝えた。献血をもっと多くの人に理解してもらいたいという思いで制作し、東海北陸の小学校・中学校・高校や献血ルームに掲載された。",tags:["Graphic","Poster","Award"],g:"graphic",imgs:["assets/3c97337bcda8.webp"]},
+{n:39,t:"名古屋市依頼・放置自転車防止啓発ポスター",en:"Bicycle Parking Poster",cat:"GRAPHIC",year:"2021",ym:"2021.12",type:"依頼（名古屋市）",img:"assets/2c16c1978182.webp",desc:"名古屋市からの依頼で制作した放置自転車防止の啓発ポスター。漫画のようなビジュアルと鮮やかな配色で、若い世代にも届く表現を目指した。2022年5月より市内の公共交通機関などに掲載された。",tags:["Graphic","Poster","Public"],g:"graphic",imgs:["assets/2c16c1978182.webp",{src:"assets/4bfa4f12c6fa.webp",cap:"実際に掲示された様子"}]},
+{n:40,t:"Lunagi ポートフォリオサイト",en:"Lunagi Portfolio Website",cat:"WEB",year:"2026",ym:"2026.12",type:"自主制作",img:"assets/29d4bb352506.webp",desc:"屋号Lunagiのポートフォリオサイト。名前「るな」の由来である月をモチーフに、細線の作図アニメーションを固定した左パネルと、作品を縦スクロールで辿る右コンテンツの分割レイアウトで構成した。鮮やかな青と細線の精密さを軸に、デザインの方向性や細部を参考画像と数値で指示し、AIアシストで実装と反復修正を重ねて完成させた。",tags:["Web","Portfolio","AI Assist"],g:"web",imgs:["assets/29d4bb352506.webp","assets/c26d223935cd.webp","assets/49534e37b2c3.webp","assets/9c71be9ce3e1.webp"]}
+];
+/* Works 01-17 are temporarily hidden; their data above is kept intact.
+   Set HIDE_WORKS_1_TO_17 to false to restore them everywhere — the list,
+   category tabs, every count and detail PREV/NEXT all read VISIBLE_WORKS. */
+var HIDE_WORKS_1_TO_17=true;
+/* Display order follows the "Lunagi portfolio" Drive folders:
+   01_トータルデザイン (01_AIBI2025: 2026年度, 2027年度 / 02_DUALサイト / 03_あっぱれだこ)
+   02_グラフィック (01_llege / 02_献血ポスター / 03_放置自転車 / 06_タイポグラフィー)
+   03_WEB (Lunagiポートフォリオサイト / 01_かき氷サイト / 02_umo)
+   04_パッケージ (01_サマフェスノベルティ)
+   05_ロゴ (01_AIBIFES / 02_ルシード決起大会 / 03_理美容甲子園)
+   06_動画 (01_AIBI OP / 02_ホスピタリティ / 03_エイリーシュシュリール / 04_オルガOP)
+   07_空間デザイン (01_DUAL改装)
+   08_イラスト (01_小物系 / 02_漫画 / 03_人物系)
+   Entries are internal ids (w.n); the number shown on cards / detail is
+   w.disp, assigned 01, 02, ... in this order, so renumbering never
+   collides with the hidden works 01-17 data. */
+var DRIVE_ORDER=[18,19,24,34,20,38,39,37,40,35,36,32,27,30,33,29,26,28,31,25,21,22,23];
+var VISIBLE_WORKS=WORKS.filter(function(w){return !HIDE_WORKS_1_TO_17||w.n>17;}).sort(function(a,b){
+  var ia=DRIVE_ORDER.indexOf(a.n),ib=DRIVE_ORDER.indexOf(b.n);
+  if(ia<0)ia=DRIVE_ORDER.length+a.n;
+  if(ib<0)ib=DRIVE_ORDER.length+b.n;
+  return ia-ib;
+});
+VISIBLE_WORKS.forEach(function(w,i){w.disp=i+1;});
+function groupOf(w){return w.g||'illustration';}
+/* tools / process / size-medium per work — from CONTENT.md */
+var SPECS={
+1:{tools:["Illustrator","Photoshop"],proc:["企画","イラスト制作","デザイン","印刷"],spec:"DM 100×148mm / ポスター 515×728mm / 展示MAP 150×150mm（印刷物）"},
+2:{tools:["Illustrator","CLIP STUDIO PAINT"],proc:["ターゲット設定","ビジュアル制作","デザイン","掲載"],spec:"ポスター 515×728mm"},
+3:{tools:["Illustrator"],proc:["コンセプト","ピクトグラム制作","デザイン","応募・掲載"],spec:"ポスター 515×728mm"},
+4:{tools:["Illustrator"],proc:["Research","Sketch","Design comp","Finish"],spec:"ポスター 728×1030mm"},
+5:{tools:["Illustrator"],proc:["Research","Thumbnail","Design comp","Finish"],spec:"ポスター 728×1030mm"},
+6:{tools:["CLIP STUDIO PAINT","Photoshop","Illustrator","InDesign"],proc:["Research","Sketch","Design comp","Draft（入稿）","Finish"],spec:"雑誌 210×297mm（A4）"},
+7:{tools:["InDesign","Illustrator","Photoshop"],proc:["取材・資料","レイアウト","デザイン","完成"],spec:"雑誌 460×297mm"},
+8:{tools:["InDesign","Illustrator"],proc:["原稿整理","グリッド設計","レイアウト","完成"],spec:"雑誌 420×297mm"},
+9:{tools:["Blender","Illustrator","XD"],proc:["ブランド企画","CI策定","商品3D制作","Web展開"],spec:"企画書 210×297mm / Webサイト"},
+10:{tools:["Illustrator"],proc:["Research（取材）","Sketch","Design comp","Product展開","Finish"],spec:"名刺 55×91mm / 封筒 120×235mm ほか展開"},
+11:{tools:["Illustrator"],proc:["リサーチ","企画立案","デザイン","プレゼン"],spec:"企画書 210×297mm"},
+12:{tools:["XD","Illustrator","Photoshop"],proc:["コンセプト","ワイヤーフレーム","デザイン","完成"],spec:"Webサイト（スマホ想定）"},
+13:{tools:["CLIP STUDIO PAINT"],proc:["Thumbnail","Sketch","Color rough","Brushup","Finish"],spec:"ポスター 515×728mm"},
+14:{tools:["Illustrator"],proc:["Copywriting","Sketch","Design comp","Brushup","Finish"],spec:"ポスター 728×1030mm"},
+15:{tools:["CLIP STUDIO PAINT"],proc:["キャラクターデザイン","Sketch","Color","Finish"],spec:"立ち絵・ディスプレイ 210×297mm"},
+16:{tools:["CLIP STUDIO PAINT"],proc:["Croquis","Sketch","Drawing","Color","Finish"],spec:"イラスト 297×210mm"},
+17:{tools:["CLIP STUDIO PAINT"],proc:["Croquis","Sketch","Drawing","Color","Finish"],spec:"ポスター 728×1030mm"},
+18:{tools:["Illustrator","Photoshop","Premiere Pro","After Effects","WordPress","Firebase"],proc:["企画・構成","撮影","デザイン","入稿・公開"],spec:"変形A4・40ページ / WEBサイト / MP4 / LINE / TikTok / Instagram",period:"2024.04〜2025.02"},
+19:{tools:["Illustrator","Photoshop","Premiere Pro","After Effects","WordPress","Firebase"],proc:["企画・構成","撮影","デザイン","入稿・公開"],spec:"変形A4・40ページ / WEBサイト / MP4 / LINE / TikTok / Instagram",period:"2025.04〜2026.02"},
+20:{tools:["Illustrator","Photoshop"],proc:["テーマ収集","記事作成","デザイン作成"],spec:"Instagram"},
+21:{tools:["Illustrator","CLIP STUDIO PAINT"],proc:["キャラクターデザイン","イラスト制作"],spec:"4096×2304px"},
+22:{tools:["CLIP STUDIO PAINT"],proc:["ネーム","作画","仕上げ"],spec:"B5"},
+23:{tools:["CLIP STUDIO PAINT"],proc:["ヒアリング","デザイン","イラスト制作"],spec:"B5"},
+24:{role:"WEBデザイン／ロゴデザイン／アニメーション制作／SNS運用／図面作成／モックアップ作成",tools:["Illustrator","Photoshop","Premiere Pro","After Effects","Figma","Claude","WordPress","Blender"],proc:["WEBデザイン","ロゴデザイン","アニメーション制作","SNS運用","図面作成","モックアップ作成"],spec:"WEB / 動画 / Instagram",period:"2025.04〜2026.04"},
+25:{role:"モックアップ／図面／デザイン／WEB更新",tools:["Blender","Illustrator","Photoshop"],proc:["モックアップ","図面","デザイン","WEB更新"],spec:"造作物 / 平面図 / WEB",period:"2025.04〜2026.04"},
+26:{role:"撮影ディレクション／スケジュール管理／絵コンテ作成／編集作業",tools:["Illustrator","Premiere Pro","After Effects"],proc:["撮影ディレクション","スケジュール管理","絵コンテ作成","編集作業"],spec:"ショート動画",period:"2025.01〜2025.11"},
+27:{role:"デザイン",tools:["Illustrator"],proc:["デザイン"],spec:"1920×1080",period:"2025.10"},
+28:{role:"撮影アシスタント／デザイン／編集",tools:["Illustrator","Premiere Pro"],proc:["撮影アシスタント","デザイン","編集"],spec:"Instagramリール",period:"2025.09"},
+29:{role:"撮影ディレクション／編集／デザイン",tools:["Illustrator","Premiere Pro"],proc:["撮影ディレクション","編集","デザイン"],spec:"動画",period:"2024.10〜2025.04"},
+30:{role:"デザイン",tools:["Illustrator"],proc:["デザイン"],spec:"1920×1080",period:"2025.01"},
+31:{role:"撮影アシスタント／編集作業",tools:["Illustrator","Premiere Pro"],proc:["撮影アシスタント","編集作業"],spec:"動画 / Instagram / Web",period:"2024.07"},
+32:{role:"デザイン／発注／入稿",tools:["Illustrator","Photoshop","Blender"],proc:["デザイン","発注","入稿"],spec:"ステッカー / ペットボトル / コンパクトミラー / バスソルト"},
+33:{role:"ロゴデザイン",tools:["Illustrator"],proc:["ロゴデザイン"],spec:"1920×1080",period:"2024.04〜2024.05"},
+34:{role:"デザイン",tools:["Illustrator","Photoshop","XD"],proc:["現地視察","アイデア提案","デザイン","プレゼンテーション"],spec:"WEB / パッケージ / 店舗",period:"2024.01〜2024.02"},
+35:{role:"デザイン／ロゴデザイン",tools:["XD","Illustrator","Photoshop"],proc:["コンセプト","ワイヤーフレーム","デザイン","完成"],spec:"WEBサイト（スマホ想定）"},
+36:{role:"ブランド企画／CI策定／商品3D制作／Web展開",tools:["Blender","Illustrator","XD"],proc:["ブランド企画","CI策定","商品3D制作","Web展開"],spec:"企画書 / WEBサイト"},
+37:{role:"デザイン",tools:["Illustrator"],proc:["Research","Sketch","Design comp","Finish"],spec:"ポスター 728×1030mm"},
+38:{role:"デザイン（自主制作）",tools:["Illustrator"],proc:["コンセプト","ピクトグラム制作","デザイン","応募・掲載"],spec:"ポスター 515×728mm"},
+39:{role:"デザイン（名古屋市からの依頼）",tools:["Illustrator","CLIP STUDIO PAINT"],proc:["ターゲット設定","ビジュアル制作","デザイン","掲載"],spec:"ポスター 515×728mm"},
+40:{role:"デザイン／ディレクション",tools:["AIアシスト（Muse）"],proc:["企画","デザイン","実装","公開"],spec:"WEBサイト（レスポンシブ）",period:"2026.12"}
+};
+/* related links per work (internal id) — shown under TOOLS in detail */
+var LINKS={
+19:["https://www.aibi.ac.jp/"],
+24:["https://dual-net.com/"],
+29:["https://youtu.be/nFSMrRZKbDM"],
+26:["https://youtube.com/shorts/Ov3obstZWfc","https://youtube.com/shorts/t2HNZI-b4EQ","https://youtube.com/shorts/za485sxmcoY"],
+40:["https://muse.ai/s/lunagi-potohuorio-bm7axx1cgxj4xr/q3asSZzujsfL_UEfwjwT95sUOF9s3LAAGFVF_JqsnR8"]
+};
+var CAT_LABEL={all:'ALL',total:'TOTAL',graphic:'GRAPHIC',editorial:'EDITORIAL',planning:'MOVIE',web:'WEB',illustration:'ILLUSTRATION'};
+function pad(n){return (n<10?"0":"")+n;}
+function cardHTML(w,cls){
+  var tags=w.tags.map(function(t,i){return '<span class="'+(i===0?'b':'')+'">'+t+'</span>';}).join("");
+  return '<button type="button" class="wcard '+(cls||'')+'" data-open="'+w.n+'" aria-label="'+w.t+' の詳細を開く">'
+    +'<span class="thumb"><img'+(w.thumbTop?' class="top"':'')+' src="'+w.img+'" alt="'+w.t+'" loading="lazy"><span class="no">WORK '+pad(w.disp)+'</span><span class="arr">↗</span></span>'
+    +'<span class="cap"><span class="trow"><h3>'+w.en+'</h3><span class="yr">'+w.ym+'</span></span>'
+    +'<p><b>'+w.t+'</b> — '+w.desc.split("。")[0]+'。</p>'
+    +'<span class="tags">'+tags+'</span></span></button>';
+}
+function byN(n){for(var i=0;i<VISIBLE_WORKS.length;i++){if(VISIBLE_WORKS[i].n===n)return VISIBLE_WORKS[i];}return null;}
+
+/* WORKS — category filtering */
+var worksGrid=document.getElementById('worksGrid');
+var worksCount=document.getElementById('worksCount');
+var worksMore=document.getElementById('worksMore');
+var mobileMq=window.matchMedia('(max-width: 860px)');
+var MOBILE_LIMIT=6;
+var worksExpanded=false;
+var currentCat='all';
+var currentList=VISIBLE_WORKS.slice();
+function applyMobileLimit(){
+  var cards=worksGrid.querySelectorAll('.wcard');
+  var collapsible=mobileMq.matches&&!worksExpanded&&cards.length>MOBILE_LIMIT;
+  var hidden=0;
+  cards.forEach(function(c,i){
+    var hide=collapsible&&i>=MOBILE_LIMIT;
+    c.classList.toggle('m-collapsed',hide);
+    if(hide)hidden++;
+  });
+  worksMore.classList.toggle('show',hidden>0);
+  worksMore.setAttribute('aria-expanded',worksExpanded?'true':'false');
+}
+function renderWorks(cat){
+  currentCat=cat;
+  worksExpanded=false;
+  currentList=VISIBLE_WORKS.filter(function(w){
+    if(cat==='all')return true;
+    if(cat==='total')return !!w.total;
+    return groupOf(w)===cat;
+  });
+  worksGrid.innerHTML=currentList.map(function(w){return cardHTML(w,'');}).join("");
+  worksGrid.classList.toggle('single',currentList.length===1);
+  worksCount.textContent=CAT_LABEL[cat]+' — '+currentList.length+' WORK'+(currentList.length===1?'':'S');
+  worksGrid.classList.remove('anim');void worksGrid.offsetWidth;worksGrid.classList.add('anim');
+  applyMobileLimit();
+}
+/* counts — computed from VISIBLE_WORKS so hidden works never inflate a label */
+function initCounts(){
+  document.getElementById('metaWorks').textContent=VISIBLE_WORKS.length;
+  document.getElementById('worksTotal').textContent=VISIBLE_WORKS.length+' WORKS';
+  var yrs=VISIBLE_WORKS.map(function(w){return parseInt(String(w.ym||w.year).slice(0,4),10);}).filter(function(y){return !isNaN(y);});
+  var yrEl=document.getElementById('worksRange');
+  if(yrEl&&yrs.length) yrEl.textContent=Math.min.apply(null,yrs)+' / '+Math.max.apply(null,yrs);
+  document.getElementById('worksDesc').textContent='全'+VISIBLE_WORKS.length+'作品。カテゴリで絞り込めます';
+  document.querySelectorAll('#catTabs button').forEach(function(b){
+    var cat=b.getAttribute('data-cat');
+    var c;
+    if(cat==='all')c=VISIBLE_WORKS.length;
+    else if(cat==='total')c=VISIBLE_WORKS.filter(function(w){return !!w.total;}).length;
+    else c=VISIBLE_WORKS.filter(function(w){return groupOf(w)===cat;}).length;
+    var s=b.querySelector('.cnt');if(s)s.textContent=pad(c);
+  });
+}
+initCounts();
+renderWorks('all');
+worksMore.addEventListener('click',function(){worksExpanded=true;applyMobileLimit();});
+if(mobileMq.addEventListener){mobileMq.addEventListener('change',applyMobileLimit);}
+else if(mobileMq.addListener){mobileMq.addListener(applyMobileLimit);}
+document.getElementById('catTabs').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-cat]');if(!b)return;
+  document.querySelectorAll('#catTabs button').forEach(function(x){x.classList.toggle('on',x===b);});
+  renderWorks(b.getAttribute('data-cat'));
+});
+
+/* detail */
+var detail=document.getElementById('detail'),cur=18,lastFocus=null;
+var dImgs=[],dIdx=0;
+function isVideoItem(it){return !!(it&&typeof it==='object'&&it.type==='video');}
+function itemSrc(it){return (typeof it==='string')?it:it.src;}
+function slideHTML(it,alt){
+  if(isVideoItem(it)){
+    return '<div class="dslide"><video src="'+it.src+'"'+(it.poster?' poster="'+it.poster+'"':'')+' controls playsinline preload="metadata"'+(it.loop?' loop':'')+'></video></div>';
+  }
+  var cap=(it&&typeof it==='object'&&it.cap)?'<span class="dcap">'+it.cap+'</span>':'';
+  return '<div class="dslide"><span class="dmediawrap"><img src="'+itemSrc(it)+'" alt="'+alt+'" tabindex="0" role="button" aria-label="'+alt+' の画像を拡大表示">'+cap+'</span></div>';
+}
+function pauseVideos(){
+  document.querySelectorAll('#dtrack video').forEach(function(v){try{v.pause();}catch(e){}});
+}
+function sliderStageCap(){
+  return window.innerHeight*(window.matchMedia('(max-width: 860px)').matches?0.36:0.50);
+}
+function mediaRatio(media){
+  var w=0,h=0;
+  if(media.tagName==='VIDEO'){w=media.videoWidth||0;h=media.videoHeight||0;}
+  else{w=media.naturalWidth||0;h=media.naturalHeight||0;}
+  if(w>0&&h>0)return w/h;
+  var r=media.getBoundingClientRect();
+  return (r.width>0&&r.height>0)?(r.width/r.height):0;
+}
+function sizeSlideMedia(slide,stageW,cap){
+  if(!slide)return 0;
+  var media=slide.querySelector('img,video');
+  if(!media||!stageW)return 0;
+  var ratio=mediaRatio(media);
+  if(!ratio||!isFinite(ratio))return 0;
+  var h=Math.min(stageW/ratio,cap);
+  var w=h*ratio;
+  media.style.width=w+'px';
+  media.style.height=h+'px';
+  return h;
+}
+function fitSlideHeight(instant){
+  var wrap=document.getElementById('dimgWrap');
+  var track=document.getElementById('dtrack');
+  if(!wrap||!track||!track.children.length)return;
+  var stageW=wrap.clientWidth;
+  if(!stageW)return;
+  var cap=sliderStageCap();
+  var heights=[];
+  for(var i=0;i<track.children.length;i++){
+    heights.push(sizeSlideMedia(track.children[i],stageW,cap));
+  }
+  var h=heights[dIdx]||sizeSlideMedia(track.children[dIdx],stageW,cap);
+  if(!h||h<10)return;
+  if(instant)wrap.style.transition='none';
+  wrap.style.height=h+'px';
+  if(instant){void wrap.offsetWidth;wrap.style.transition='';}
+}
+function setSlide(i,instant){
+  if(!dImgs.length)return;
+  pauseVideos();
+  dIdx=((i%dImgs.length)+dImgs.length)%dImgs.length;
+  var track=document.getElementById('dtrack');
+  if(instant){track.style.transition='none';}
+  track.style.transform='translateX('+(-dIdx*100)+'%)';
+  if(instant){void track.offsetWidth;track.style.transition='';}
+  document.getElementById('dpos').textContent=(dIdx+1)+' / '+dImgs.length;
+  document.querySelectorAll('#dthumbs .dthumb').forEach(function(x,xi){x.classList.toggle('on',xi===dIdx);});
+  fitSlideHeight(instant);
+}
+function openDetail(n){
+  var w=byN(n);if(!w)return;cur=n;lastFocus=document.activeElement;
+  dImgs=(w.imgs&&w.imgs.length)?w.imgs.slice():[w.img];
+  dIdx=0;
+  var wrap=document.getElementById('dimgWrap');
+  wrap.classList.toggle('multi',dImgs.length>1);
+  document.getElementById('dtrack').innerHTML=dImgs.map(function(it){return slideHTML(it,w.t);}).join('');
+  document.querySelectorAll('#dtrack img').forEach(function(m){
+    if(!m.complete)m.addEventListener('load',function(){fitSlideHeight(false);});
+  });
+  document.querySelectorAll('#dtrack video').forEach(function(m){
+    m.addEventListener('loadedmetadata',function(){fitSlideHeight(false);});
+  });
+  var dth=document.getElementById('dthumbs');
+  dth.innerHTML='';
+  if(dImgs.length>1){
+    dth.style.display='flex';
+    dImgs.forEach(function(it,i){
+      var vid=isVideoItem(it);
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='dthumb'+(i===0?' on':'');
+      b.setAttribute('aria-label',(vid?'動画 ':'画像 ')+(i+1)+' / '+dImgs.length+' を表示');
+      var thumbSrc=vid?it.poster:itemSrc(it);
+      if(thumbSrc){
+        var im=document.createElement('img');
+        im.src=thumbSrc;im.alt='';im.loading='lazy';
+        b.appendChild(im);
+      }
+      if(vid){
+        var pm=document.createElement('span');
+        pm.className='play';pm.textContent='▶';
+        b.appendChild(pm);
+      }
+      b.addEventListener('click',function(){setSlide(i);});
+      dth.appendChild(b);
+    });
+  }else{
+    dth.style.display='none';
+  }
+  setSlide(0,true);
+  document.getElementById('dno').textContent='WORK '+pad(w.disp)+' — '+w.en.toUpperCase();
+  document.getElementById('dtitle').textContent=w.t;
+  var dCat=(w.cat.indexOf('TOTAL /')===0)?w.cat:(w.total?('TOTAL / '+(CAT_LABEL[groupOf(w)]||w.cat)):w.cat);
+  document.getElementById('dmeta').innerHTML='<span>YEAR — '+w.ym+'</span><span>CATEGORY — '+dCat+'</span><span>TYPE — '+w.type+'</span>';
+  document.getElementById('ddesc').textContent=w.desc;
+  var sp=SPECS[w.n]||{tools:[],proc:[],spec:""};
+  document.getElementById('dsize').textContent=sp.spec;
+  var roleRow=document.getElementById('droleRow');
+  if(sp.role){roleRow.style.display='';document.getElementById('drole').textContent=sp.role;}else{roleRow.style.display='none';}
+  document.getElementById('dtools').innerHTML=sp.tools.map(function(t){return '<span>'+t+'</span>';}).join("");
+  var links=LINKS[w.n]||[];
+  var linkRow=document.getElementById('dlinkRow');
+  if(links.length){linkRow.style.display='';document.getElementById('dlinks').innerHTML=links.map(function(u){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>';}).join("");}
+  else{linkRow.style.display='none';document.getElementById('dlinks').innerHTML='';}
+  document.getElementById('ddate').textContent='— '+(sp.period||w.ym);
+  document.getElementById('dsteps').innerHTML=sp.proc.map(function(st,i){
+    return (i>0?'<span class="conn"></span>':'')+'<span class="st"><span class="dot"></span><span class="sl">'+st+'</span></span>';
+  }).join("");
+  document.getElementById('dtags').innerHTML=w.tags.map(function(t,i){return '<span class="'+(i===0?'b':'')+'">'+t+'</span>';}).join("");
+  detail.classList.add('open');document.body.style.overflow=mobileMq.matches?'hidden':'';detail.setAttribute('aria-modal',mobileMq.matches?'true':'false');
+  document.getElementById('dpanel').scrollTop=0;
+  requestAnimationFrame(function(){fitSlideHeight(true);});
+  document.getElementById('dclose').focus();
+}
+function closeDetail(){pauseVideos();detail.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+document.addEventListener('click',function(e){var el=e.target.closest('[data-open]');if(el)openDetail(parseInt(el.getAttribute('data-open'),10));});
+document.getElementById('dclose').addEventListener('click',closeDetail);
+document.getElementById('dscrim').addEventListener('click',closeDetail);
+document.getElementById('dlist').addEventListener('click',function(){closeDetail();document.getElementById('works').scrollIntoView({behavior:'smooth'});});
+function stepDetail(dir){
+  var list=(currentList&&currentList.length)?currentList:VISIBLE_WORKS;
+  var idx=0;for(var i=0;i<list.length;i++){if(list[i].n===cur){idx=i;break;}}
+  var nxt=list[(idx+dir+list.length)%list.length];
+  openDetail(nxt.n);
+}
+document.getElementById('dprev').addEventListener('click',function(){stepDetail(-1);});
+document.getElementById('dnext').addEventListener('click',function(){stepDetail(1);});
+document.getElementById('dimgPrev').addEventListener('click',function(){setSlide(dIdx-1);});
+window.addEventListener('resize',function(){if(detail.classList.contains('open')){document.body.style.overflow=mobileMq.matches?'hidden':'';detail.setAttribute('aria-modal',mobileMq.matches?'true':'false');fitSlideHeight(true);}});
+document.getElementById('dimgNext').addEventListener('click',function(){setSlide(dIdx+1);});
+(function(){
+  var wrap=document.getElementById('dimgWrap'),sx=null;
+  wrap.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  wrap.addEventListener('touchend',function(e){
+    if(sx===null||dImgs.length<2){sx=null;return;}
+    var dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(Math.abs(dx)>40){lastSwipeAt=Date.now();setSlide(dIdx+(dx<0?1:-1));}
+  },{passive:true});
+})();
+/* fullscreen image viewer: tap a detail image to open; pinch / double-tap / drag to zoom & pan */
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbStage=document.getElementById('lbStage');
+var lbScale=1,lbTx=0,lbTy=0,lbPointers={},lbPinch=null,lbLastTap=0,lbTapTimer=null,lastSwipeAt=0;
+function lbApply(){
+  var maxX=Math.max(0,(lbImg.clientWidth*lbScale-window.innerWidth)/2)+40;
+  var maxY=Math.max(0,(lbImg.clientHeight*lbScale-window.innerHeight)/2)+40;
+  lbTx=Math.max(-maxX,Math.min(maxX,lbTx));
+  lbTy=Math.max(-maxY,Math.min(maxY,lbTy));
+  lbImg.style.transform='translate('+lbTx+'px,'+lbTy+'px) scale('+lbScale+')';
+}
+function lbReset(){lbScale=1;lbTx=0;lbTy=0;lbApply();}
+function lbZoomAt(ns,px,py){
+  ns=Math.max(1,Math.min(5,ns));
+  var cx=px-window.innerWidth/2,cy=py-window.innerHeight/2;
+  lbTx=cx-(cx-lbTx)*(ns/lbScale);
+  lbTy=cy-(cy-lbTy)*(ns/lbScale);
+  lbScale=ns;
+  if(lbScale<=1.01){lbScale=1;lbTx=0;lbTy=0;}
+  lbApply();
+}
+function openLightbox(src,alt){
+  lbImg.src=src;lbImg.alt=alt||'';
+  lb.classList.add('open');
+  lbReset();
+  document.getElementById('lbClose').focus();
+}
+function closeLightbox(){
+  lb.classList.remove('open');
+  lbPointers={};lbPinch=null;
+  if(lbTapTimer){clearTimeout(lbTapTimer);lbTapTimer=null;}
+  lbReset();
+}
+document.getElementById('lbClose').addEventListener('click',closeLightbox);
+document.getElementById('dtrack').addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var img=e.target.closest('.dslide img');
+  if(!img)return;
+  e.preventDefault();
+  openLightbox(img.currentSrc||img.src,img.alt);
+});
+document.getElementById('dtrack').addEventListener('click',function(e){
+  var img=e.target.closest('.dslide img');
+  if(!img)return;
+  if(Date.now()-lastSwipeAt<400)return;
+  openLightbox(img.currentSrc||img.src,img.alt);
+});
+lbStage.addEventListener('pointerdown',function(e){
+  lbStage.setPointerCapture(e.pointerId);
+  lbPointers[e.pointerId]={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:Date.now()};
+  var ids=Object.keys(lbPointers);
+  if(ids.length===2){
+    var a=lbPointers[ids[0]],b=lbPointers[ids[1]];
+    lbPinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:lbScale,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};
+    if(lbTapTimer){clearTimeout(lbTapTimer);lbTapTimer=null;}
+  }
+});
+lbStage.addEventListener('pointermove',function(e){
+  var p=lbPointers[e.pointerId];
+  if(!p)return;
+  var dx=e.clientX-p.x,dy=e.clientY-p.y;
+  p.x=e.clientX;p.y=e.clientY;
+  var ids=Object.keys(lbPointers);
+  if(ids.length===2&&lbPinch){
+    var a=lbPointers[ids[0]],b=lbPointers[ids[1]];
+    var d=Math.hypot(a.x-b.x,a.y-b.y);
+    var mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    if(lbPinch.d>0)lbZoomAt(lbPinch.s*(d/lbPinch.d),mx,my);
+    lbTx+=mx-lbPinch.mx;lbTy+=my-lbPinch.my;
+    lbPinch.mx=mx;lbPinch.my=my;
+    lbApply();
+  }else if(ids.length===1&&lbScale>1){
+    lbTx+=dx;lbTy+=dy;lbApply();
+  }
+});
+function lbPointerEnd(e){
+  var p=lbPointers[e.pointerId];
+  delete lbPointers[e.pointerId];
+  if(Object.keys(lbPointers).length<2)lbPinch=null;
+  if(lbScale<1.05)lbReset();
+  if(!p||e.type!=='pointerup')return;
+  var moved=Math.hypot(e.clientX-p.sx,e.clientY-p.sy);
+  if(moved>12||Date.now()-p.t>350)return;
+  var now=Date.now();
+  if(now-lbLastTap<340){
+    lbLastTap=0;
+    if(lbTapTimer){clearTimeout(lbTapTimer);lbTapTimer=null;}
+    if(lbScale>1)lbReset();else lbZoomAt(2.5,e.clientX,e.clientY);
+  }else{
+    lbLastTap=now;
+    if(lbScale<=1){
+      lbTapTimer=setTimeout(function(){lbTapTimer=null;closeLightbox();},360);
+    }
+  }
+}
+lbStage.addEventListener('pointerup',lbPointerEnd);
+lbStage.addEventListener('pointercancel',lbPointerEnd);
+lbStage.addEventListener('wheel',function(e){
+  e.preventDefault();
+  lbZoomAt(lbScale*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY);
+},{passive:false});
+document.addEventListener('keydown',function(e){
+  if(lb.classList.contains('open')){if(e.key==='Escape')closeLightbox();return;}
+  if(!detail.classList.contains('open'))return;
+  if(e.key==='Escape')closeDetail();
+  else if(dImgs.length>1&&e.key==='ArrowLeft')setSlide(dIdx-1);
+  else if(dImgs.length>1&&e.key==='ArrowRight')setSlide(dIdx+1);
+});
+
+/* reveal on scroll */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.08}):null;
+document.querySelectorAll('.reveal').forEach(function(el){if(io)io.observe(el);else el.classList.add('in');});
+
+/* nav active state */
+var secs=['home','works','profile','contact'];
+var navLinks=document.querySelectorAll('nav.pills a');
+var so=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){navLinks.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id);});}});},{rootMargin:'-30% 0px -55% 0px'});
+secs.forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s);});
+
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* loader */
+(function(){
+  var num=document.getElementById('ldnum'),bar=document.getElementById('ldbar'),ld=document.getElementById('loader'),p=0;
+  if(reduced){ld.classList.add('done');return;}
+  var iv=setInterval(function(){
+    p+=Math.random()*13+5;if(p>=100){p=100;clearInterval(iv);setTimeout(function(){ld.classList.add('done');},260);}
+    num.textContent=Math.floor(p);bar.style.width=p+'%';
+  },90);
+})();
+
+/* ---------- BLUEPRINT MOON — 60s loop: draw-on, then endless slow drift ---------- */
+(function(){
+  var svg=document.getElementById('bpSvg'); if(!svg) return;
+  var NS='http://www.w3.org/2000/svg';
+  var CX=300, CY=292, LOOP=60, DRAW=34;
+  function E(n,at,p){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);if(p)p.appendChild(e);return e;}
+  /* layered sines as cheap value-noise: slow, never repeating in feel */
+  function nz(s,t){return Math.sin(t*0.30+s*1.71)*0.55+Math.sin(t*0.16+s*3.13)*0.34+Math.sin(t*0.47+s*0.83)*0.16;}
+  function clamp01(v){return v<0?0:(v>1?1:v);}
+  function ramp(p,a,b){return clamp01((p-a)/(b-a));}
+
+  var gOrbit=document.getElementById('bpOrbitG'),
+      gMoon=document.getElementById('bpMoonG'),
+      gPhase=document.getElementById('bpPhaseG'),
+      gWord=document.getElementById('bpWordG'),
+      gLab=document.getElementById('bpLabelG'),
+      word=document.getElementById('bpWord');
+
+  var order=0;
+  function Pt(bx,by,seed,amp,shape,label){
+    var p={bx:bx,by:by,seed:seed,amp:amp,shape:shape,label:!!label,x:bx,y:by,th:(order++)/26};
+    return p;
+  }
+  function markerFor(p,parent,fillBg){
+    var g=E('g',{},parent);
+    if(p.shape==='sq'){E('rect',{x:-4,y:-4,width:8,height:8,fill:fillBg||'#0703c9',stroke:'#fff','stroke-width':1},g);}
+    else if(p.shape==='tri'){E('path',{d:'M0 -5 L5 4 L-5 4 Z',fill:fillBg||'#0703c9',stroke:'#fff','stroke-width':1},g);}
+    else {E('circle',{r:3.4,fill:fillBg||'#0703c9',stroke:'#fff','stroke-width':1},g);}
+    p.el=g; return g;
+  }
+  function makeLabel(p){
+    var t=E('text',{x:0,y:0,'font-size':10,fill:'#FFF3D6','letter-spacing':'.04em'},gLab);
+    p.lab=t;
+  }
+  function buildSet(pts,parent,withHandles){
+    pts.forEach(function(p){
+      if(withHandles&&p.handle!==false){
+        p.hl=E('line',{stroke:'rgba(255,255,255,.45)','stroke-width':1},parent);
+        p.hc=E('g',{},parent); E('circle',{r:3,fill:'#0703c9',stroke:'rgba(255,255,255,.8)','stroke-width':1},p.hc);
+      }
+      markerFor(p,parent);
+      if(p.label) makeLabel(p);
+    });
+  }
+  function drift(p,t){
+    p.x=p.bx+nz(p.seed,t)*p.amp;
+    p.y=p.by+nz(p.seed+41.3,t*0.92)*p.amp*0.82;
+  }
+  function place(p,vis){
+    p.el.setAttribute('transform','translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+')');
+    p.el.setAttribute('opacity',vis.toFixed(2));
+    if(p.lab){
+      p.lab.setAttribute('x',(p.x+11).toFixed(1));
+      p.lab.setAttribute('y',(p.y-9).toFixed(1));
+      p.lab.setAttribute('opacity',(vis*0.92).toFixed(2));
+      p.lab.textContent=Math.round(p.x-CX)+' '+Math.round(CY-p.y);
+    }
+  }
+  function placeHandle(p,tx,ty,vis){
+    if(!p.hl) return;
+    p.hl.setAttribute('x1',p.x); p.hl.setAttribute('y1',p.y);
+    p.hl.setAttribute('x2',tx); p.hl.setAttribute('y2',ty);
+    p.hl.setAttribute('opacity',(vis*0.9).toFixed(2));
+    p.hc.setAttribute('transform','translate('+tx.toFixed(1)+' '+ty.toFixed(1)+')');
+    p.hc.setAttribute('opacity',vis.toFixed(2));
+  }
+  /* Catmull-Rom -> cubic bezier */
+  function crOpen(pts){
+    var d='M'+pts[0].x.toFixed(1)+' '+pts[0].y.toFixed(1);
+    for(var i=0;i<pts.length-1;i++){
+      var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+      d+='C'+(p1.x+(p2.x-p0.x)/6).toFixed(1)+' '+(p1.y+(p2.y-p0.y)/6).toFixed(1)+' '+(p2.x-(p3.x-p1.x)/6).toFixed(1)+' '+(p2.y-(p3.y-p1.y)/6).toFixed(1)+' '+p2.x.toFixed(1)+' '+p2.y.toFixed(1);
+    }
+    return d;
+  }
+  function crClosed(pts){
+    var n=pts.length,d='M'+pts[0].x.toFixed(1)+' '+pts[0].y.toFixed(1);
+    for(var i=0;i<n;i++){
+      var p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+      d+='C'+(p1.x+(p2.x-p0.x)/6).toFixed(1)+' '+(p1.y+(p2.y-p0.y)/6).toFixed(1)+' '+(p2.x-(p3.x-p1.x)/6).toFixed(1)+' '+(p2.y-(p3.y-p1.y)/6).toFixed(1)+' '+p2.x.toFixed(1)+' '+p2.y.toFixed(1);
+    }
+    return d+'Z';
+  }
+  function dashDraw(path,p,a,b){
+    var len=path.getTotalLength(), r=ramp(p,a,b);
+    path.setAttribute('stroke-dasharray',len.toFixed(1));
+    path.setAttribute('stroke-dashoffset',(len*(1-r)).toFixed(1));
+    path.setAttribute('opacity',(0.25+0.75*r).toFixed(2));
+  }
+
+  /* --- moon outer circle: 12 on-curve anchors. Drift is applied coherently (one shared translation + uniform breathing scale for every anchor) in render(), so the silhouette stays a clean circle at every moment — anchors never drift independently. --- */
+  var moonPts=[], R=148, i, a;
+  for(i=0;i<12;i++){ a=(-90+i*30)*Math.PI/180; moonPts.push(Pt(CX+R*Math.cos(a), CY+R*Math.sin(a), 3.1+i*1.35, 0, 'sq', i===0||i===6)); }
+  moonPts.forEach(function(p,idx){ p.handle=(idx===0||idx===6); });
+  var moonPath=E('path',{fill:'none',stroke:'rgba(255,255,255,.92)','stroke-width':1},gMoon);
+  buildSet(moonPts,gMoon,true);
+
+  /* --- crescent inner curve: open bezier through 7 points. Same shared drift as the moon in render(), so the crescent shape never kinks. --- */
+  var innerPts=[Pt(355,155,61.2,0,'sq',false),Pt(283,183,63.1,0,'sq',false),Pt(232,232,65.0,0,'sq',false),Pt(212,292,66.9,0,'sq',false),Pt(232,352,68.8,0,'sq',false),Pt(283,401,70.7,0,'sq',false),Pt(355,429,72.6,0,'sq',false)];
+  var innerPath=E('path',{fill:'none',stroke:'rgba(255,255,255,.85)','stroke-width':1},gMoon);
+  buildSet(innerPts,gMoon,false);
+
+  /* --- orbit ellipse: triangle points --- */
+  var orbitPts=[], ORX=268, ORY=104, ROT=-18*Math.PI/180;
+  for(i=0;i<6;i++){ a=i*60*Math.PI/180; var ex=ORX*Math.cos(a), ey=ORY*Math.sin(a);
+    orbitPts.push(Pt(CX+ex*Math.cos(ROT)-ey*Math.sin(ROT), CY+ex*Math.sin(ROT)+ey*Math.cos(ROT), 111.5+i*13.3, 3.2, 'tri', false)); }
+  var orbitPath=E('path',{fill:'none',stroke:'rgba(255,255,255,.42)','stroke-width':1},gOrbit);
+  buildSet(orbitPts,gOrbit,false);
+
+  /* --- moon phases: classic sequence new -> crescent -> half -> gibbous -> full, circles with a shaded portion, no markers --- */
+  var phases=[], PH_F=[0,0.25,0.5,0.75,1];
+  for(i=0;i<5;i++){
+    var pcx=190+i*55, pcy=520, seed=210.7+i*17.9;
+    var shad=E('path',{fill:'rgba(5,4,105,.55)',stroke:'rgba(255,255,255,.55)','stroke-width':1},gPhase);
+    var circ=E('circle',{r:16,fill:'none',stroke:'rgba(255,255,255,.85)','stroke-width':1},gPhase);
+    phases.push({cx:pcx,cy:pcy,seed:seed,circ:circ,shad:shad,f:PH_F[i]});
+  }
+  function phaseShadowD(cx,cy,r,f){
+    if(f>=1) return '';
+    var rx=Math.max(0.6, r*Math.abs(1-2*f)), sweep=(f<=0.5)?0:1;
+    return 'M'+cx.toFixed(1)+' '+(cy-r).toFixed(1)
+      +' A'+r+' '+r+' 0 0 0 '+cx.toFixed(1)+' '+(cy+r).toFixed(1)
+      +' A'+rx.toFixed(1)+' '+r+' 0 0 '+sweep+' '+cx.toFixed(1)+' '+(cy-r).toFixed(1)+' Z';
+  }
+
+  /* --- Lunagi: static outline word, always visible, no animation --- */
+
+  function render(loopT){
+    var t=loopT, p=clamp01(t/DRAW), i, q, vis;
+    /* moon — coherent drift only: one shared gentle translation + a uniform breathing scale.
+       Every anchor moves identically, so the Catmull-Rom outline remains a smooth circle/crescent with no kink or wobble at any point in the loop. */
+    var mGx=nz(3.1,t)*1.5, mGy=nz(44.4,t*0.92)*1.2, mBr=1+Math.sin(t*0.22)*0.004;
+    moonPts.forEach(function(pt){ pt.x=CX+(pt.bx-CX)*mBr+mGx; pt.y=CY+(pt.by-CY)*mBr+mGy; });
+    moonPath.setAttribute('d',crClosed(moonPts)); dashDraw(moonPath,p,0,0.55);
+    var mHead=ramp(p,0,0.55);
+    moonPts.forEach(function(pt,idx){
+      vis=clamp01((mHead-idx/moonPts.length)/0.045);
+      place(pt,vis);
+      var pv=moonPts[(idx-1+moonPts.length)%moonPts.length], nx=moonPts[(idx+1)%moonPts.length];
+      var tx=pt.x+(nx.x-pv.x)*0.14, ty=pt.y+(nx.y-pv.y)*0.14;
+      placeHandle(pt,tx,ty,vis);
+    });
+    /* crescent — shares the moon's translation exactly, so its curve keeps its shape and its position relative to the moon */
+    innerPts.forEach(function(pt){ pt.x=pt.bx+mGx; pt.y=pt.by+mGy; });
+    innerPath.setAttribute('d',crOpen(innerPts)); dashDraw(innerPath,p,0.28,0.78);
+    var iHead=ramp(p,0.28,0.78);
+    innerPts.forEach(function(pt,idx){
+      vis=clamp01((iHead-idx/(innerPts.length-1))/0.05); place(pt,vis);
+      var pv=innerPts[Math.max(0,idx-1)], nx=innerPts[Math.min(innerPts.length-1,idx+1)];
+      placeHandle(pt, pt.x+(nx.x-pv.x)*0.16, pt.y+(nx.y-pv.y)*0.16, vis);
+    });
+    /* orbit */
+    orbitPts.forEach(function(pt){drift(pt,t);});
+    orbitPath.setAttribute('d',crClosed(orbitPts)); dashDraw(orbitPath,p,0.14,0.62);
+    var oHead=ramp(p,0.14,0.62);
+    orbitPts.forEach(function(pt,idx){ place(pt, clamp01((oHead-idx/orbitPts.length)/0.05)); });
+    /* phases */
+    var phVis=ramp(p,0.55,0.85);
+    phases.forEach(function(ph){
+      var dx=nz(ph.seed,t)*4, dy=nz(ph.seed+41.3,t*0.92)*3.3, cx=ph.cx+dx, cy=ph.cy+dy;
+      ph.circ.setAttribute('cx',cx); ph.circ.setAttribute('cy',cy); ph.circ.setAttribute('opacity',phVis.toFixed(2));
+      ph.shad.setAttribute('d',phaseShadowD(cx,cy,16,ph.f));
+      ph.shad.setAttribute('opacity',(phVis*0.95).toFixed(2));
+    });
+    /* word: static — nothing to update */
+  }
+
+  var reducedM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reducedM){ render(40); return; }
+  var startT=null;
+  function frame(ts){
+    if(startT===null) startT=ts;
+    render(((ts-startT)/1000)%LOOP);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+</script>
+</body>
+</html>
